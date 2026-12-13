@@ -1,0 +1,1437 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#201724"><meta name="description" content="VIVI 调饮研究所：自由研发，或听顾客口味做一杯。"><title>VIVI · 调饮研究所</title>
+<style>
+:root{color-scheme:dark;--ink:#fff0df;--muted:#e6bfae;--base:#201724;--card:#311f2d;--gold:#f5bf8b;--line:#765365;--sage:#a8cbb2}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:radial-gradient(ellipse at top,#493039,#201724 65%);font:15px/1.45 system-ui,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#442b3c;padding:5px 10px;font-weight:700}button:disabled{opacity:.47;cursor:default}button:hover:enabled{filter:brightness(1.13)}button:focus-visible,input:focus-visible{outline:3px solid #ffca8b;outline-offset:2px}button[aria-pressed=true],button.primary{background:#ffd4a5;color:#33232a;border-color:#ffcc97}button[aria-pressed=true]:disabled{opacity:.72}h1,h2,h3,p{margin:0}h1{font-family:Georgia,serif;font-size:clamp(27px,5vw,43px);line-height:1.1}h2{font-size:19px}h3{font-size:15px}small,.muted{color:var(--muted)}small{font-size:12px}.wrap{width:min(1150px,100%);margin:auto;padding:16px 13px 35px}.brand{color:var(--gold);font-size:11px;letter-spacing:.22em;font-weight:800;margin-bottom:4px}.mast{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:4px 0 12px}.wallet{font-size:13px;white-space:nowrap;background:#332433;border:1px solid var(--line);border-radius:25px;padding:7px 12px;color:#ffdcaf}.modes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px}.grid{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:start;gap:12px}.grid>*{min-width:0}.card{background:#301f2e;border:1px solid var(--line);border-radius:14px;padding:11px}.order{display:flex;align-items:flex-start;gap:9px;margin-bottom:7px}.order .portrait{flex:0 0 39px;background:#51303f;border:1px solid #765466;text-align:center;border-radius:10px;font-size:20px;line-height:36px}.order b{font-size:13px;color:#ffca9e}.order p{margin-top:2px;font-size:14px}.map{margin-bottom:7px}.mapTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:4px}.mapTabs button{font-size:12px;min-height:40px}.rail{display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b48479 #492f41;border-radius:12px}.room{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;border:1px solid #8d5c6e;border-radius:12px;min-height:134px;background:#463145}.room svg{display:block;width:100%;height:100%;position:absolute}.room .hotspots{position:absolute;inset:auto 8px 8px;display:flex;justify-content:space-around;gap:5px}.hotspots button{background:#30202eea;box-shadow:0 3px 9px #0006;padding:4px 9px;font-size:12px;min-height:40px;border-color:#be8c7c}.stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid #9b6c77;background:#392932}.stage svg{display:block;width:100%;height:auto;max-height:344px}.aura{transition:fill .25s}.stage[data-room="cold"] .aura{fill:#52716f}.stage[data-room="serve"] .aura{fill:#865654}.onstage{position:absolute;inset:7px 8px auto;display:flex;justify-content:space-between;align-items:start;pointer-events:none;gap:6px}.badge{font-size:11px;padding:4px 6px;background:#322130de;border:1px solid #866074;color:#f8d4bb;border-radius:20px;text-align:center}.layerLegend{display:flex;gap:5px;flex-wrap:wrap;min-height:21px;margin:6px 0 8px}.layerLegend span{padding:2px 6px;border-radius:20px;background:#422b3c;border:1px solid #69495c;font-size:11px}.dot{display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:4px;border:1px solid #ffe0c6aa}.toolrow{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.toolrow button{font-size:12px;padding:4px}.serveRow{display:grid;grid-template-columns:1fr auto auto;gap:5px;margin-top:6px}.serveRow button{font-size:13px}.board{display:grid;gap:8px}.paneTitle{display:flex;justify-content:space-between;align-items:baseline;gap:7px}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.filters button{min-height:40px;padding:3px;font-size:12px}.search{width:100%;min-height:42px;background:#442c3c;border:1px solid #8b6479;border-radius:8px;padding:7px 9px}.ingredients{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.ingredients button{font-size:12px;min-height:48px;padding:3px 4px;white-space:normal;overflow-wrap:anywhere}.chips{display:flex;gap:4px;flex-wrap:wrap}.chips button{font-size:12px;padding:4px 7px;min-height:39px}.pourPanel{display:grid;gap:7px}.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}.fixedChoices{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.fixedChoices button{font-size:12px;min-height:39px;padding:3px}.bottleCard{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}.bottleCard b{color:#ffdaa7}#hold{touch-action:none;user-select:none;-webkit-touch-callout:none}.toast{position:fixed;z-index:10;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 20px);font-size:13px;padding:10px 13px;color:#fff0dd;background:#3b2839;border:1px solid #bf8874;border-radius:11px;pointer-events:none}.hide{opacity:0}.stream{stroke-dasharray:6 4;animation:flow .25s linear infinite}.bubble{animation:rise 1.4s linear infinite;transform-box:fill-box;transform-origin:center}.bubble:nth-child(2n){animation-delay:.47s}.bubble:nth-child(3n){animation-delay:.86s}.swish{transform-box:fill-box;transform-origin:center;animation:swish .38s ease-in-out 3}.warmVap{animation:rise 1.45s infinite}.warmVap:nth-child(2){animation-delay:.4s}@keyframes rise{0%{transform:translateY(12px);opacity:0}35%{opacity:.65}100%{transform:translateY(-21px);opacity:0}}@keyframes flow{to{stroke-dashoffset:-20}}@keyframes swish{50%{transform:rotate(-3deg) translateX(3px)}}
+dialog{width:min(570px,calc(100vw - 22px));max-height:85dvh;border-radius:14px;border:1px solid #ad7985;background:#342332;color:var(--ink);padding:0;box-shadow:0 12px 53px #000b}dialog::backdrop{background:#170f19c8}.modalHead{padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:#372634;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:1}.modalBody{padding:12px;display:grid;gap:8px}.cupGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.cupGrid button{padding:4px;line-height:1.3;font-size:12px}.cupGrid svg{width:45px;height:37px;display:block;margin:auto}.scoreNum{font-family:Georgia,serif;color:#ffd8a7;font-size:39px;line-height:1}.scoreDetail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}.scoreDetail span{border:1px solid #795669;border-radius:7px;padding:5px;font-size:12px}.notebookRow{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #725263;padding-bottom:7px;gap:8px}.notebookRow button{font-size:12px}.nameField{width:100%;margin-bottom:7px}.calc{font-size:12px;font-variant-numeric:tabular-nums}.labtip{font-size:12px}.warn{color:#ffc1bd}.sr{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}[hidden]{display:none!important}
+@media(max-width:750px){.wrap{padding:11px 8px 28px}.mast{gap:5px;align-items:end}.wallet{padding:5px 7px;font-size:11px}.grid{display:flex;flex-direction:column}.grid>*{width:100%}.room{min-height:107px}.room svg{inset:0}.mapTabs button{min-height:41px}.stage svg{max-height:245px}.card{padding:8px}.order p{font-size:13px}.ingredients button{min-height:48px}.board{scroll-margin-top:8px}}@media(prefers-reduced-motion:reduce){.swish,.stream,.bubble,.warmVap{animation:none}}
+/* The glass and pour controls form one sticky unit; the ingredient shelf scrolls independently of it. */
+.grid{grid-template-columns:minmax(0,1.10fr) minmax(0,1fr);gap:14px;align-items:start}
+.benchDeck{position:sticky;top:8px;z-index:5;display:grid;gap:6px;padding:8px;background:#2a1d2b;border:1px solid #8e6678;border-radius:15px;box-shadow:0 7px 19px #150b16a6;min-width:0}
+.benchDeck .order{margin:0;padding:6px 8px;background:#3b2636;border-color:#69485c}
+.benchDeck .order .portrait{line-height:31px;flex-basis:33px}
+.benchDeck .order p{font-size:13px;line-height:1.33}
+.stage svg{height:clamp(174px,38dvh,320px);width:100%;max-height:none}
+.stage .onstage{inset:6px 6px auto}
+.layerLegend{min-height:20px;max-height:22px;margin:0;display:flex;flex-wrap:nowrap;overflow:auto hidden;scrollbar-width:none;line-height:1.2;white-space:nowrap}
+.layerLegend span{flex:0 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.layerLegend small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deckTools{display:flex;gap:5px;justify-content:space-between;align-items:center;margin:0}
+.deckTools button,.deckTools summary,.pourStyle{min-height:40px;font-size:12px;padding:4px 8px}
+.deckTools .quickGlass{min-width:0;flex:1;text-align:left}
+.drawer{position:relative}
+.drawer summary,.mapDrawer summary{cursor:pointer;list-style:none;font-weight:750}
+.drawer summary::-webkit-details-marker,.mapDrawer summary::-webkit-details-marker{display:none}
+.drawer summary{display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:#442b3c;white-space:nowrap}
+.drawer summary:after,.mapDrawer summary:after{content:'＋';margin-left:6px;font-weight:500;color:var(--muted)}
+.drawer[open] summary:after,.mapDrawer[open] summary:after{content:'－'}
+.drawer[open]{z-index:6}
+.drawerPanel{position:absolute;right:0;top:calc(100% + 4px);z-index:6;background:#3a2839;color:var(--ink);border:1px solid #a37684;border-radius:10px;padding:7px;box-shadow:0 7px 24px #000a;width:min(270px,85vw)}
+.drawerPanel.toolrow{display:grid;grid-template-columns:repeat(3,1fr);margin:0}
+.drawerPanel .toolrow button{min-height:43px}
+.deckPour{display:grid;gap:5px;margin:0}
+.pourLabel{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:6px}
+.pourLabel > span{min-width:0;display:grid;overflow:hidden}
+.pourLabel .pourName{color:#ffdab2;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pourLabel small{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.3}
+.pourStyle{flex-shrink:0}
+.amountLine{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center}
+.amountLine .drawer summary{min-height:37px;font-size:11px;padding:3px 6px}
+.fixedChoices{gap:3px}
+.fixedChoices button{min-height:37px;padding:3px 2px;font-size:11px;white-space:nowrap}
+.amountPanel{display:grid;gap:6px}
+.amountPanel input{width:100%;min-height:32px;margin:0}
+.amountPanel output{font-size:13px;color:#ffdbad}
+.pourActions{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.9fr) minmax(0,1fr);gap:4px}
+.pourActions button{min-height:44px;padding:4px 2px;font-size:13px}
+.pourActions #judge{background:#355349;border-color:#9eb8a0;color:#fff0d6}
+.supplyColumn{min-width:0;display:grid;gap:8px}
+.board{scroll-margin-top:10px}
+.supplyFoot{display:flex;gap:5px;flex-wrap:wrap}
+.supplyFoot button{font-size:12px}
+.mapDrawer{padding:9px 10px}
+.mapDrawer .map{margin:8px 0 0}
+.mapDrawer summary{display:flex;justify-content:space-between;align-items:center;min-height:32px}
+.mapDrawer .mapLabel{color:var(--muted);font-size:11px;font-weight:500;margin-left:auto}
+.ingredients button[aria-pressed=true] small{color:#70483c}
+.search{font-size:16px}
+@media(min-width:751px){.layerLegend small{font-size:11px}}
+@media(max-width:750px){
+ .wrap{padding:8px 7px 23px}.mast{margin:2px 0 7px}.modes{margin-bottom:6px}.modes button{min-height:42px;font-size:13px}
+ .grid{display:block}
+ .benchDeck{top:max(2px,env(safe-area-inset-top));gap:4px;padding:6px;margin-bottom:7px;box-shadow:0 5px 13px #1b101bd6}
+ .stage svg{height:clamp(132px,21.8dvh,184px)}
+ .benchDeck .order p{font-size:12px}
+ .benchDeck .order b{font-size:11px}
+ .benchDeck .order .portrait{flex-basis:26px;line-height:24px;font-size:16px}
+ .benchDeck .order{gap:6px;padding:5px 6px}
+ .deckTools button,.deckTools summary,.pourStyle{min-height:37px}
+ .layerLegend{min-height:17px;max-height:20px}
+ .pourLabel small{font-size:10px}
+ .deckPour{gap:4px}
+ .board{scroll-margin-top:calc(var(--bench-height,350px) + 9px)}
+ .amountLine .drawer summary{padding:2px 6px}
+ .supplyColumn .ingredients{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .supplyFoot button{min-height:44px}
+}
+@media(max-width:750px) and (max-height:610px){.stage svg{height:clamp(104px,22dvh,141px)}.layerLegend{display:none}.benchDeck{gap:3px}.pourLabel small{display:none}}
+@supports not (height:100dvh){.stage svg{height:200px}@media(max-width:750px){.stage svg{height:157px}}}
+/* One fixed studio. Only the ingredient list and category strip have scroll tracks. */
+:root{--studio-gap:7px}
+.benchDeck{gap:5px}
+.studioFrame{position:relative;min-width:0}
+.studioFrame .stage{background:linear-gradient(155deg,#463247,#302433)}
+.studioScene{transition:opacity .2s}
+.studioButtons{position:absolute;display:flex;gap:4px;left:6px;right:6px;bottom:5px;justify-content:space-between;pointer-events:none}
+.studioButtons button{pointer-events:auto;min-height:38px;max-width:42%;padding:4px 7px;font-size:11px;background:#392839ed;color:#ffe4c5;border-color:#a4747d;box-shadow:0 2px 8px #1c111c77;border-radius:9px}
+.studioButtons button:active{transform:scale(.97)}
+.benchDeck .order .portrait{padding:0;align-self:center;cursor:pointer;border:1px solid #ad7b85;min-height:36px;line-height:1}
+.benchDeck .order .portrait:hover:enabled{background:#6b4154}
+.pourLabel .styleButtons{display:grid;grid-template-columns:auto auto;gap:4px;flex-shrink:0}
+.styleButtons button{font-size:12px;white-space:nowrap;min-height:39px;padding:3px 7px}
+.shelfTop{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.shelfTop button{min-height:32px;padding:3px 8px;font-size:12px}
+.shelfTop h2{font-size:16px}
+#shelf{display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:6px;align-items:start}
+#shelf .search[hidden]{display:none!important}
+#categories{display:flex;gap:5px;width:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#896175 #3d293a;touch-action:pan-x;overscroll-behavior-x:contain;padding-bottom:2px}
+#categories button{flex:0 0 auto;scroll-snap-align:start;min-height:41px;padding:3px 8px;font-size:12px;white-space:nowrap}
+#ingredients{min-height:0;align-content:start;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#896175 #3d293a;max-height:min(57dvh,555px);padding-right:2px;padding-bottom:3px}
+#ingredients button{display:block;min-width:0}
+#shelf .listHint{font-size:11px;color:var(--muted)}
+.supplyColumn{align-items:start}
+#stockLabel{font-size:11px}
+.miniSwitches{display:flex;gap:4px}
+.overlayLegend{display:none}
+.decorList{display:grid;gap:6px}
+.decorItem{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:5px;border:1px solid #765366;border-radius:9px;padding:6px 8px}
+.decorItem b{font-size:13px}.decorItem small{display:block;font-size:11px}.decorItem .symbol{font-size:19px}.decorItem button{font-size:12px}
+.inspireRow{border-bottom:1px solid #745468;padding-bottom:7px}
+.inspireRow:last-child{border-bottom:none}
+.pawBounce{transform-box:fill-box;transform-origin:center bottom;animation:pawPop .35s ease-out 2}
+@keyframes pawPop{50%{transform:translateY(-7px) rotate(-5deg)}}
+@media(max-width:750px) and (min-height:515px){
+ body{overflow:hidden}
+ .wrap{height:100dvh;max-height:100dvh;min-height:0;padding:6px 6px max(6px,env(safe-area-inset-bottom));display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden}
+ .mast{margin:0 0 5px}.mast h1{font-size:clamp(22px,6.4vw,30px)}.mast .brand{font-size:9px;margin-bottom:2px}.wallet{font-size:10px;padding:4px 6px}
+ .modes{margin-bottom:5px;gap:4px}.modes button{min-height:38px}
+ .grid{display:grid;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:5px;min-height:0;align-items:stretch}
+ .benchDeck{position:relative;top:auto;z-index:6;padding:5px;margin:0;gap:4px}
+ .stage svg{height:clamp(104px,19.8dvh,185px)}
+ .stage .onstage{inset:4px 4px auto}.stage .badge{font-size:10px;padding:3px 5px}
+ .studioButtons{bottom:4px}.studioButtons button{min-height:35px}
+ .benchDeck .order{padding:4px 5px}.benchDeck .order .portrait{min-height:31px}
+ .deckTools button,.deckTools summary{min-height:34px;padding:3px 5px}
+ .deckPour{gap:3px}.pourLabel .pourName{font-size:12px}
+ .styleButtons button{min-height:34px;font-size:11px;padding:3px 5px}
+ .fixedChoices button,.amountLine .drawer summary{min-height:32px}
+ .pourActions button{min-height:43px}
+ .supplyColumn{min-height:0;height:100%;display:grid;grid-template-rows:minmax(0,1fr)}
+ #shelf{min-height:0;height:100%;padding:6px;gap:4px;overflow:hidden;grid-template-rows:auto auto auto minmax(0,1fr)}
+ #shelf:not(.searchOpen){grid-template-rows:auto auto minmax(0,1fr)}
+ #shelf .search{min-height:36px;padding:4px 7px}
+ #categories{gap:4px}
+ #categories button{min-height:38px;padding:2px 8px}
+ #ingredients{max-height:none;height:100%;grid-auto-rows:minmax(44px,max-content);padding-right:2px}
+ .ingredients button{min-height:44px}
+}
+@media(max-width:750px) and (max-height:625px) and (min-height:515px){
+ .stage svg{height:clamp(89px,17.8dvh,115px)}
+ .layerLegend{display:none}
+ .benchDeck .order p{font-size:11px;line-height:1.25}
+ .deckTools button,.deckTools summary{min-height:32px}
+ .benchDeck{gap:3px}
+ #shelf .shelfTop h2{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.pawBounce{animation:none}.studioScene{transition:none}}
+
+@media(max-width:750px) and (max-height:625px) and (min-height:515px){
+ .modes button{min-height:34px}
+ .benchDeck .order>div{min-width:0}
+ .benchDeck .order p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .stage svg{height:clamp(90px,16.8dvh,106px)}
+ .deckPour{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ .pourLabel{grid-column:1/-1;grid-row:1}
+ .amountLine{display:contents}
+ .amountLine #fixed{display:none}
+ .amountLine #amountDrawer{grid-column:2;grid-row:2}
+ .pourActions{grid-column:1;grid-row:2}
+ .pourActions button{font-size:11px}
+ #categories{scrollbar-width:none}
+ #categories button{min-height:36px}
+ .shelfTop button{min-height:27px}
+}
+
+body{overflow:visible}
+.wrap{height:auto;max-height:none;min-height:100dvh;overflow:visible;display:block}
+.modeNote{margin:0 0 7px}
+.modeNote .order{margin:0;align-items:center}
+.modeNote .order .portrait{flex:0 0 36px;min-height:36px;padding:0}
+.modeNote .order b{font-size:12px}.modeNote .order p{font-size:13px;line-height:1.32}
+.benchDeck{padding:7px;gap:5px}
+.studioFrame .stage{touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.studioFrame .stage:focus-visible{outline:2px solid #eac394;outline-offset:2px}
+.studioFrame .stage svg{height:clamp(185px,34dvh,324px)}
+.stage .onstage{pointer-events:none}
+.studioButtons{justify-content:flex-start}
+.stagePanning{cursor:grabbing!important}
+#sceneryPan{transition:transform .28s ease-out}
+.stagePanning #sceneryPan{transition:none}
+#studioPet{cursor:pointer;touch-action:manipulation}
+#studioPet .petHit{fill:transparent;stroke:none}
+#studioPet:focus-visible .petHit{stroke:#fbe2ad;stroke-width:2;stroke-dasharray:4 3}
+#studioPet.hide{pointer-events:none}
+.sceneGuide{position:absolute;right:7px;bottom:7px;border-radius:16px;padding:3px 6px;background:#2f2332a8;color:#fff1d6;font-size:10px;pointer-events:none}
+.sceneGuide b{font-weight:600}
+.pip{display:inline-flex;gap:3px;vertical-align:middle;margin-left:4px}.pip i{width:4px;height:4px;border-radius:100%;background:#c4a0a8;opacity:.47}.pip[data-scene="-1"] i:first-child,.pip[data-scene="0"] i:nth-child(2),.pip[data-scene="1"] i:last-child{background:#ffdaaa;opacity:1}
+.petTalk{position:absolute;z-index:8;inset:auto 10px 10px 10px;max-width:370px;margin:auto;padding:6px 8px;background:#fff0d8;color:#4c3140;border:1.5px solid #f7cc9e;border-radius:12px;box-shadow:0 8px 20px #2d1e2d7d;display:grid;gap:4px;font-size:12px;line-height:1.28}
+.petTalk p{margin:0}.petTalk footer{display:flex;gap:5px;justify-content:end}
+.petTalk button{min-height:31px;border:1px solid #ca9e8c;padding:3px 8px;border-radius:8px;font-size:11px;color:#563344;background:#ffe0b9}
+.pourLabel .pourName{font-weight:750}
+.deckPour{grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
+.deckPour .pourLabel{grid-row:1;grid-column:1/-1}
+.amountLine{display:contents}
+.amountLine #amountDrawer{grid-column:2;grid-row:2}
+.amountLine #amountDrawer summary{height:43px;min-height:43px}
+.amountPanel .fixedChoices{gap:3px;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))}
+.amountPanel .fixedChoices button{min-height:36px}
+.pourActions{grid-column:1;grid-row:2}
+.supplyColumn{height:auto;min-width:0;display:block}
+#shelf,#shelf:not(.searchOpen){height:auto;overflow:visible;display:block;padding:9px;scroll-margin-top:calc(var(--deck-height,264px) + 10px)}
+#shelf .shelfTop{margin-bottom:6px}
+#shelf .search{margin-bottom:6px}
+#categories{margin-bottom:7px}
+#ingredients{height:auto;max-height:none;overflow:visible;touch-action:auto;overscroll-behavior:auto;grid-auto-rows:minmax(51px,auto);padding:0}
+#ingredients button{min-height:51px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;align-items:center;column-gap:4px;text-align:center}
+#ingredients .ingredientName{overflow-wrap:anywhere}
+@media(max-width:750px){
+ .wrap{padding:6px 6px max(10px,env(safe-area-inset-bottom))}
+ .grid{display:block;min-height:initial}
+ .benchDeck{position:sticky;top:max(1px,env(safe-area-inset-top));padding:5px;margin-bottom:6px;gap:4px}
+ .studioFrame .stage svg{height:clamp(116px,20.0dvh,163px)}
+ .deckTools button,.deckTools summary{min-height:34px}
+ .layerLegend{display:flex;min-height:17px;max-height:19px}
+ .styleButtons button{min-height:35px}
+ .amountLine #amountDrawer summary{height:43px;font-size:10px;padding:2px 5px}
+ .amountLine #amountDrawer summary:after{margin-left:3px}
+ .pourActions button{font-size:12px}
+ #shelf .shelfTop h2{font-size:18px}
+ #shelf #categories{position:sticky;top:calc(var(--deck-height,260px) + max(1px,env(safe-area-inset-top)));z-index:4;background:#301f2e;padding:3px 0 4px;margin-bottom:5px;scrollbar-width:none;box-shadow:0 4px 5px #28192977}
+ #categories button{font-size:13px;min-height:42px;padding:4px 10px}
+ .supplyColumn #ingredients{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;grid-auto-rows:minmax(55px,auto)}
+ #ingredients button{font-size:14px;min-height:55px}
+}
+@media(max-width:750px) and (max-height:625px){
+ .studioFrame .stage svg{height:clamp(103px,19dvh,120px)}
+ .benchDeck .layerLegend{display:none}
+ .pourActions button{font-size:11px}
+ .styleButtons button{font-size:11px}
+ .modeNote .order p{font-size:11px}
+}
+@media(max-height:460px) and (orientation:landscape){
+ .benchDeck{position:relative;top:auto}
+ #shelf #categories{position:relative;top:auto}
+}
+@media(prefers-reduced-motion:reduce){#sceneryPan{transition:none}}
+/* Native horizontal overflow handles iOS touch. The glass layer never gets touch input. */
+.studioFrame .stage{height:clamp(185px,34dvh,324px);touch-action:auto;cursor:default;isolation:isolate;position:relative}
+.studioFrame .stage .sceneryScroll{position:absolute;inset:0;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:auto;scrollbar-width:none;cursor:grab;background:#4f3c4a}
+.sceneryScroll::-webkit-scrollbar{display:none}
+.studioFrame .stage .sceneryScroll:focus-visible{outline:2px solid #deb78c;outline-offset:-3px}
+.studioFrame .stage .sceneryTrack{position:relative;width:max(194%,620px);height:100%;min-height:0}
+.studioFrame .stage #sceneryArt,.studioFrame .stage #bench{position:absolute;inset:0;height:100%;width:100%;max-height:none;display:block;pointer-events:none}
+.studioFrame .stage #bench{z-index:2}
+.studioFrame .stage .onstage{z-index:3}
+.studioFrame .stage .sceneDragging{cursor:grabbing}
+.studioButtons{z-index:4;left:7px;bottom:6px;right:auto}
+.sceneNav{position:absolute;z-index:4;bottom:6px;right:6px;display:flex;gap:3px;pointer-events:none}
+.sceneNav button{min-height:31px;padding:2px 5px;pointer-events:auto;font-size:10px;color:#fff0d7;background:#352535de;border:1px solid #986a7e;border-radius:8px}
+.sceneNav button[aria-pressed=true]{background:#e9b789;color:#3d2933;border-color:#f4c297}
+.studioBook{position:absolute;z-index:4;right:8px;bottom:44px;display:flex;align-items:center;gap:5px;min-height:34px;padding:3px 6px;border:1px solid #dca28a;border-radius:7px 9px 9px 7px;background:#a25e68;color:#fff0d3;box-shadow:2px 3px 0 #60404b,3px 4px 0 #b98684;font:750 11px system-ui}
+.studioBook svg{width:16px!important;height:19px!important;display:inline-block;pointer-events:none}
+.studioBook:before{content:'';position:absolute;left:3px;top:2px;bottom:2px;border-left:1px solid #e4ac95}
+.studioFrame .scenePet{position:absolute;z-index:1;bottom:15%;width:59px;height:46px;min-height:0;padding:0;background:none;border:0;border-radius:50%;box-shadow:none;transform:translateX(-50%);touch-action:manipulation;cursor:pointer}
+.studioFrame .scenePet svg{width:100%;height:100%;max-height:none;pointer-events:none}
+.studioFrame .scenePet:hover{filter:brightness(1.13)}
+.studioFrame .scenePet .pawBounce{animation:pawPop .4s ease-out 2}
+.studioFrame .petTalk{z-index:8}
+@media(max-width:750px){
+ .studioFrame .stage{height:clamp(116px,20.0dvh,163px)}
+ .studioFrame .stage .sceneryTrack{width:max(191%,590px)}
+ .studioFrame .scenePet{width:52px;height:42px;bottom:17%}
+ .studioBook{bottom:40px;min-height:32px;font-size:10px}
+}
+@media(max-width:750px) and (max-height:625px){
+ .studioFrame .stage{height:clamp(103px,19dvh,120px)}
+ .sceneNav button{min-height:27px}
+ .studioBook{bottom:35px;min-height:29px}
+ .studioFrame .scenePet{bottom:17%;width:49px;height:39px}
+}
+
+html,body{overscroll-behavior-x:none}.studioButtons button{max-width:none;white-space:nowrap}
+
+/* Standalone phone test: pin the workbench; only its ingredient list scrolls vertically. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+.wrap{height:100vh;height:100dvh;max-height:100dvh;min-height:0;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);overflow:hidden;padding-bottom:max(7px,env(safe-area-inset-bottom))}
+.grid{min-height:0;display:grid;grid-template-columns:minmax(0,1.10fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:8px;align-items:stretch}
+.benchDeck{position:relative;top:auto;align-self:start;margin:0;min-height:0}
+.studioFrame .stage{height:clamp(83px,calc(100dvh - 305px),315px)}
+.supplyColumn{height:100%;min-height:0;display:flex;flex-direction:column;align-items:stretch}
+.supplyColumn #shelf,.supplyColumn #shelf:not(.searchOpen){height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:5px;scroll-margin-top:0}
+#shelf .shelfTop,#shelf .search,#shelf #categories{flex:0 0 auto;min-width:0;margin:0}
+#shelf #categories{position:static;top:auto;z-index:auto;box-shadow:none;scrollbar-width:none}
+#shelf #categories::-webkit-scrollbar{display:none}
+#shelf #ingredients{
+ min-height:0;flex:1 1 0%;height:auto;max-height:none;display:grid;align-content:start;overflow-y:auto;overflow-x:hidden;
+ touch-action:pan-y;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#8f697c #423041;
+ padding:1px 2px 4px 0
+}
+@media(max-width:750px){
+ .wrap{padding:5px 6px max(6px,env(safe-area-inset-bottom))}
+ .mast{margin:0 0 4px}.mast .brand{font-size:9px;margin-bottom:1px}.mast h1{font-size:clamp(23px,6.4vw,31px)}.wallet{font-size:10px;padding:4px 6px}
+ .modes{margin:0 0 4px;gap:4px}.modes button{min-height:36px;padding:4px}
+ .modeNote{margin:0 0 4px}.modeNote .order{padding:4px 6px;gap:6px}.modeNote .order .portrait{min-height:31px;flex-basis:30px;font-size:16px;padding:0}
+ .modeNote .order>div{min-width:0}.modeNote .order b{font-size:11px}.modeNote .order p{font-size:12px;line-height:1.22;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+ .grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:5px}
+ .benchDeck{padding:5px;gap:4px}
+ .studioFrame .stage{height:clamp(108px,19dvh,158px)}
+ .deckTools button,.deckTools summary{min-height:33px}
+ .deckPour{gap:4px}.styleButtons button{min-height:34px}
+ .pourActions button,.amountLine #amountDrawer summary{height:42px;min-height:42px}
+ .supplyColumn #shelf,.supplyColumn #shelf:not(.searchOpen){padding:6px;gap:4px}
+ #shelf .shelfTop h2{font-size:16px}.shelfTop button{min-height:27px}
+ #shelf #categories{padding:0 0 1px}#shelf #categories button{min-height:36px}
+ #shelf #ingredients{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(48px,auto);gap:5px}
+ #shelf #ingredients button{min-height:48px;font-size:14px}
+}
+@media(max-width:750px) and (max-height:630px){
+ .studioFrame .stage{height:clamp(89px,17.7dvh,109px)}
+ .benchDeck .layerLegend{display:none}
+ .modes button{min-height:32px}
+ .deckTools button,.deckTools summary{min-height:31px}
+ .pourLabel small{display:none}
+ .styleButtons button{min-height:32px}
+ #shelf #categories button{min-height:34px}
+}
+@media(max-width:750px) and (max-height:515px){
+ .modeNote .order p{-webkit-line-clamp:1}.modes button{min-height:31px}
+ .studioFrame .stage{height:84px}
+ .benchDeck{gap:3px}
+}
+@media(min-width:751px) and (max-height:555px){
+ .wrap{padding-top:5px}.mast{margin:0 0 4px}.mast h1{font-size:27px}.modes{margin-bottom:4px}.modes button{min-height:32px}
+ .modeNote{margin-bottom:4px}.modeNote .order{padding:4px 6px}.modeNote .order p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+ .modeNote .order>div{min-width:0}
+ .studioFrame .stage{height:clamp(83px,calc(100dvh - 280px),178px)}
+ .benchDeck .layerLegend{display:none}
+}
+
+
+
+@media(max-width:750px) and (max-height:630px){.modeNote .order p{-webkit-line-clamp:1}.modeNote .order{padding:3px 6px}.modeNote .order .portrait{min-height:27px;flex-basis:27px}.benchDeck{gap:3px}}
+
+@media(min-width:751px){.benchDeck{height:100%;align-self:stretch;grid-template-rows:minmax(0,1fr) auto auto auto}.studioFrame{height:100%;min-height:0}.studioFrame .stage{height:100%;min-height:0}}
+/* Mystery edition */
+#shelf #ingredients{grid-template-columns:repeat(3,minmax(0,1fr))}
+#shelf #ingredients button{overflow-wrap:anywhere}
+.ticketWords{position:relative;min-width:0;flex:1}
+.modeNote .order #ticketLine{display:block;white-space:normal;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;touch-action:pan-y;scrollbar-width:thin;line-height:1.26;max-height:2.52em;padding-right:7px}
+#ticketScrollHint{position:absolute;right:0;bottom:0;padding:0 2px;background:#3f2a3a;border-radius:4px;color:#ffd6a9;font-size:10px;pointer-events:none}
+#ticketLine:focus-visible,.sceneSecret:focus-visible{outline:2px solid #f9c88e;outline-offset:1px}
+@media(max-width:750px){
+ #shelf #ingredients{grid-auto-rows:minmax(44px,auto);gap:4px}
+ #shelf #ingredients button{font-size:clamp(12px,3.2vw,15px);min-height:44px;padding:3px 2px;line-height:1.15}
+ #shelf #ingredients .dot{margin-right:3px;width:8px;height:8px}
+}
+@media(max-width:750px) and (max-height:630px){.modeNote .order #ticketLine{max-height:1.3em}}
+.sceneSecret{position:absolute;z-index:2;left:89.3%;top:38%;transform:translate(-50%,-50%);width:44px;height:44px;border:0;padding:8px;display:grid;place-items:center;background:none;box-shadow:none;touch-action:manipulation}
+.sceneSecret svg{display:block;width:26px!important;height:27px!important;overflow:visible;pointer-events:none}
+.sceneSecret:hover{background:none;filter:brightness(1.25)}
+.secretGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;margin-top:9px}
+.secretTile{min-width:0;border:1px solid #735069;border-radius:12px;background:#402c42;padding:9px;color:#fff0e4}
+.secretTile details{margin-top:6px}.secretTile summary{cursor:pointer;color:#ffd9b6}
+.secretTile svg{width:82px;height:74px;display:block;margin:0 auto 5px}.secretTile h3{margin:0 0 3px}
+.secretSeal{padding:12px;border:1px solid #daac66;border-radius:12px;background:radial-gradient(ellipse at top,#664441,#39293c 75%);color:#ffdf9c;margin-bottom:8px}
+.secretSeal small{display:block;margin-top:5px;color:#f2cead}.secretSeal b{font-size:1.08em}
+.unlockFlash{animation:unlockFlash .8s ease-out}
+@keyframes unlockFlash{30%{filter:drop-shadow(0 0 13px #ffd080) brightness(1.44)}}
+@media(prefers-reduced-motion:reduce){.unlockFlash{animation:none}}
+.ideaGroup{margin-top:10px}.ideaGroup>summary{cursor:pointer;color:#ffd7b5;font-weight:700}.ideaGroup .inspireRow{padding:6px 2px}
+.petTalk p{max-height:4em;overflow:auto;touch-action:pan-y;overscroll-behavior-y:contain}
+/* Balanced ingredient shelf: stretch to the available inline width, and stop the
+   card after short lists instead of leaving a large empty interior. */
+.supplyColumn #shelf,.supplyColumn #shelf:not(.searchOpen){height:auto;max-height:100%;align-items:stretch}
+#shelf #categories,#shelf .search{width:100%;box-sizing:border-box}
+#shelf #ingredients{
+  box-sizing:border-box;width:100%;min-width:0;align-self:stretch;display:flex;
+  flex:1 1 auto;flex-direction:column;align-items:stretch;gap:5px;scrollbar-gutter:stable
+}
+#ingredients .ingredientRow{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;align-items:stretch;flex:none;min-width:0}
+#shelf #ingredients .ingredientRow button{
+ display:flex;justify-content:center;align-content:center;align-items:center;
+ min-width:0;width:100%;height:46px;min-height:46px;padding:4px 5px;
+ text-align:center;gap:4px;overflow-wrap:anywhere;
+}
+#shelf #ingredients .ingredientRow .dot{flex:0 0 auto;margin:0}
+#shelf #ingredients .ingredientRow .ingredientName{min-width:0;line-height:1.18;overflow-wrap:anywhere}
+#shelf #ingredients>p{margin:4px 2px}
+#ingredients .shelfDivider{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;line-height:1.2;margin:4px 1px 1px;flex:none}
+#ingredients .shelfDivider::after{content:"";height:1px;background:#7d596b;opacity:.6;flex:1}
+
+@media (min-width:751px){
+ #shelf #ingredients .ingredientRow button{height:52px;min-height:52px}
+}
+@media (max-width:359px){
+ #shelf #ingredients .ingredientRow button{padding-inline:3px;gap:3px}
+}
+</style></head><body>
+<div class="wrap"><header class="mast"><div><div class="brand">VIVI COFFEE &amp; BAR</div><h1>调饮研究所</h1></div><span class="wallet" id="wallet">营业收入 ¥0</span></header>
+<nav class="modes" aria-label="游戏模式"><button id="labMode" type="button" aria-pressed="true">🧪 自由研发</button><button id="orderMode" type="button" aria-pressed="false">🛎️ 接单营业</button></nav>
+<section class="modeNote" aria-label="当前订单"><div class="card order"><button type="button" class="portrait" id="portrait" aria-label="和客人聊口味">🧪</button><div class="ticketWords"><b id="ticketName">自由研发</b><p id="ticketLine">没有固定配方，先选杯、再调一杯自己想喝的。</p><span id="ticketScrollHint" aria-hidden="true" hidden>↕</span></div></div></section>
+<main class="grid">
+<section class="benchDeck" id="benchDeck" aria-label="始终可见的调饮台">
+
+<div class="studioFrame"><div class="stage" id="stage" data-room="bar" aria-label="VIVI 调饮台">
+<div class="sceneryScroll" id="sceneryScroll" tabindex="0" aria-label="店景可横滑，也可选窗边、吧台、后柜">
+<div class="sceneryTrack" id="sceneryTrack">
+<svg id="sceneryArt" viewBox="-335 68 1290 326" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="benchWall" x2="0" y2="1"><stop stop-color="#27273a"/><stop offset="1" stop-color="#583a49"/></linearGradient>
+<linearGradient id="benchWood" x2="0" y2="1"><stop stop-color="#7e5a56"/><stop offset="1" stop-color="#43313f"/></linearGradient>
+<radialGradient id="benchLamp"><stop stop-color="#ffd197" stop-opacity=".39"/><stop offset="1" stop-color="#ffd197" stop-opacity="0"/></radialGradient></defs>
+<rect x="-335" y="68" width="1290" height="326" fill="url(#benchWall)"/><rect x="-335" y="293" width="1290" height="101" fill="url(#benchWood)"/>
+<rect x="-83" width="796" height="394" fill="url(#benchWall)"/><rect class="aura" y="35" width="630" height="263" fill="#79505c" opacity=".35"/><ellipse cx="315" cy="173" rx="261" ry="196" fill="url(#benchLamp)"/>
+<g stroke="#b78488" opacity=".18"><path d="M0 74h630m-630 56h630m-630 56h630m-630 56h630 M82 45v255m96-255v255m96-255v255m96-255v255m96-255v255m96-255v255"/></g>
+<g aria-hidden="true">
+<path d="M0 236h630m0 19h-630" fill="none" stroke="#a27b87" opacity=".23"/>
+<path d="M76 0v109m131-109v63m237-63v75m124-75v37" stroke="#ca9a95" stroke-width="2.5" opacity=".75"/>
+<g fill="#ffc886" stroke="#e1a591" stroke-width="2"><path d="M58 111h36l12 16H46Z"/><path d="M195 64h24l9 13h-42Z"/><path d="M432 76h25l9 14h-43Z"/><path d="M558 37h21l8 13h-36Z"/></g>
+<g fill="url(#benchLamp)" opacity=".56"><ellipse cx="76" cy="147" rx="73" ry="47"/><ellipse cx="207" cy="91" rx="65" ry="40"/><ellipse cx="446" cy="108" rx="62" ry="42"/></g>
+<rect x="6" y="163" width="83" height="69" rx="7" fill="#403646" stroke="#c8958e" stroke-width="3"/>
+<text x="48" y="187" fill="#ffe0b8" font-size="13" font-family="Georgia" text-anchor="middle" letter-spacing="1">VIVI</text>
+<text x="48" y="202" fill="#e8acaa" font-size="8.5" font-family="Georgia" text-anchor="middle" letter-spacing=".55">COFFEE &amp; BAR</text>
+<path d="M23 214h51" stroke="#c08a95" opacity=".66"/>
+<path d="M203 141h51v44h-51Z M544 109h64v60h-64Z" fill="#483949" stroke="#ac808d" stroke-width="3"/>
+<g fill="none" stroke-width="2"><path d="M211 175q8-22 14-19q11-11 20-2m-32 19q13-5 23 0" stroke="#d9ad92"/><path d="M552 160q9-30 45-28m-36 24q15-9 30-10 M559 125h22" stroke="#d4a48e"/></g>
+<path d="M537 234h77v57h-77z" fill="#594958" stroke="#b2888d" stroke-width="2"/>
+<path d="M530 232h90v10h-90z" fill="#a87a7d"/>
+<path d="M548 231q0-30 25-31q24 1 24 31Z" fill="#eac1ad" fill-opacity=".13" stroke="#eacab5" stroke-width="2"/>
+<path d="M550 229h47m-29-29 6-6 6 6" stroke="#e6b49c" stroke-width="2" fill="none"/>
+<path d="M559 224q9-12 26 0z" fill="#dca077" stroke="#f7cc96"/>
+<path d="M32 282q-8-30-19-47q17-10 32 23q-2-33 14-38q9 23-3 45q22-20 32-9q-13 20-40 27Z" fill="#84a38e" stroke="#a7b995" stroke-width="1.3"/>
+<path d="M32 276h31l-7 21H39Z" fill="#bb8e83" stroke="#ddb09a"/>
+<path d="M213 264q9-11 22-11h11v11z" fill="#e5a4a1" opacity=".65"/>
+</g>
+<g class="studioScene" aria-hidden="true">
+<rect x="102" y="101" width="103" height="98" rx="44" fill="#332836" stroke="#bc8c92" stroke-width="3"/>
+<path d="M111 190v-45a44 35 0 0 1 87 0v45z" fill="#796480"/>
+<path d="M154 111v81m-42-28h85" stroke="#46364a" stroke-width="4"/>
+<circle cx="172" cy="140" r="9" fill="#efc59f"/><circle cx="139" cy="131" r="2" fill="#f5d5b2"/>
+<path d="M109 203h91" stroke="#b78683" stroke-width="5" stroke-linecap="round"/>
+<path d="M428 142h108m-99 18h89" stroke="#a17680" stroke-width="5" stroke-linecap="round" opacity=".72"/>
+<path d="M432 242h106v48H432Z" fill="#694d61" stroke="#c09192" stroke-width="2"/>
+<path d="M423 231h122v13H423Z" fill="#a87f7e"/>
+<path d="M448 252v31m25-31v31m25-31v31m25-31v31" stroke="#9e7180" opacity=".43"/>
+<path d="M110 262v28m83-28v28" stroke="#604957" stroke-width="9"/>
+<path d="M100 257q52-14 104 0v12H100Z" fill="#ae7f7d"/>
+<path d="M216 112h18M526 195h12" stroke="#d19286" stroke-width="2" stroke-linecap="round" opacity=".25"/>
+<g data-studio-decor="plant" class="hide"><path d="M124 252h30l-4 17h-23Z" fill="#cf9e79" stroke="#f0bd92"/><path d="M139 254q-19-12-15-28q12 4 16 17q0-17 12-29q7 13-6 30q11-8 17-3q-7 11-24 13Z" fill="#8ab494" stroke="#a5c3a0" stroke-width="1.2"/></g>
+<g data-studio-decor="lamp" class="hide"><ellipse cx="181" cy="242" rx="46" ry="40" fill="url(#benchLamp)"/><path d="M181 258v-33m-15 32h30" stroke="#f8d1ab" stroke-width="2.6" stroke-linecap="round"/><path d="M170 211h21l11 15h-41Z" fill="#ffc982" stroke="#ffe5ba" stroke-width="2"/><path d="M174 213v9m7-9v9m7-9v9" stroke="#e7a56f" opacity=".61"/></g>
+<g data-studio-decor="miniFridge" class="hide"><rect x="427" y="191" width="45" height="43" rx="5" fill="#7eaaa0" stroke="#c4d1b5" stroke-width="2"/><path d="M427 209h45m-9-12v7m0 10v10" stroke="#e1e4c4" stroke-width="2" stroke-linecap="round"/><circle cx="433" cy="198" r="2" fill="#f8c897"/></g>
+<g data-studio-decor="flower" class="hide"><path d="M506 233q-6-12 2-22h17q8 11 2 22z" fill="#9b7894" stroke="#e8aec1" stroke-width="1.5"/><path d="M516 217l-12-27m12 25 8-34m-8 36-19-21" stroke="#94b389" stroke-width="2"/><circle cx="504" cy="188" r="7" fill="#e89eac"/><circle cx="524" cy="179" r="9" fill="#f3bdb6"/><circle cx="496" cy="196" r="6" fill="#cf819e"/></g>
+<g data-studio-decor="shelf" class="hide" fill="none" stroke="#efc7b7" stroke-width="2.2"><path d="M444 122h20l-10 11v8m-7 0h14 M477 121h20q-2 12-10 13v7m-6 0h12 M508 116h18l-2 24h-14Z"/></g>
+<g data-studio-decor="moon" class="hide"><ellipse cx="483" cy="106" rx="67" ry="51" fill="url(#benchLamp)"/><path d="M495 92q-13-10-22 2q-6 13 8 19q11 3 17-6q-14 1-14-9q0-5 11-6Z" fill="none" stroke="#ffa5ca" stroke-width="3"/><path d="M507 94v8m-4-4h8m-45 8v7m-3-3h6" stroke="#ffd79e" stroke-width="1.7"/></g>
+</g>
+<rect x="-83" y="293" width="796" height="101" fill="url(#benchWood)"/><path d="M0 296h630m-630 72h630" stroke="#c48b72" opacity=".54"/>
+
+
+<g aria-hidden="true">
+ <rect x="-334" y="73" width="256" height="231" fill="#6f5368"/>
+ <path d="M-333 125H-85m-247 46h250m-251 46h248m-250 47h246" stroke="#a87b87" opacity=".30" stroke-width="2"/>
+ <rect x="-303" y="106" width="170" height="138" rx="67" fill="#443443" stroke="#c699a0" stroke-width="4"/>
+ <path d="M-291 233v-57a72 57 0 0 1 145 0v57z" fill="#85829d"/>
+ <path d="M-216 116v117m-74-64h144" stroke="#504759" stroke-width="4"/>
+ <path d="M-290 223q29-48 54 0m-8 0q28-41 60 0m-7 0q25-33 45 0Z" fill="#aa8798" opacity=".71"/>
+ <circle cx="-182" cy="147" r="12" fill="#fbd6a1"/>
+ <path d="M-302 122q10 46 3 107m165-107q-10 46-3 107" fill="none" stroke="#d69893" stroke-width="8" stroke-linecap="round"/>
+ <path d="M-310 262h202v29h-202Z" fill="#9e727e" stroke="#d8a19d" stroke-width="2"/>
+ <path d="M-304 270h190m-169 9h147" stroke="#c5939a" stroke-width="2"/>
+ <ellipse cx="-217" cy="306" rx="61" ry="12" fill="#96808c"/>
+ <path d="M-221 307v39m-23 1h45" stroke="#5f475c" stroke-width="6" stroke-linecap="round"/>
+ <path d="M-236 299v-11h16v11m0-11q12 0 7 6l-7 2" fill="#edb29b" stroke="#f3c5ab" stroke-width="2"/>
+ <path d="M-114 203h33v64h-33Z" fill="#715165" stroke="#ae7d87"/>
+ <path d="M-114 223h33m-33 26h33" stroke="#bb9392" opacity=".72"/>
+ <path d="M-317 293v68m99-59 26 62m92-64 37 65" opacity=".2" stroke="#e9ab9d" stroke-width="2"/>
+ <rect x="690" y="74" width="264" height="225" fill="#664b5d"/>
+ <path d="M690 125h264M690 174h264M690 231h264" stroke="#a1757e" stroke-width="2" opacity=".39"/>
+ <path d="M768 77v39m-15 2h31l10 14h-51z M896 77v40m-15 0h29l9 14h-47z" fill="#ffd099" stroke="#d49da0" stroke-width="2.4"/>
+ <ellipse cx="768" cy="148" rx="67" ry="49" fill="url(#benchLamp)" opacity=".6"/>
+ <ellipse cx="896" cy="150" rx="67" ry="49" fill="url(#benchLamp)" opacity=".6"/>
+ <rect x="719" y="151" width="203" height="111" rx="8" fill="#4b374b" stroke="#b0808b" stroke-width="3"/>
+ <path d="M729 188h184m-184 40h184" stroke="#bc898c" stroke-width="4"/>
+ <g stroke="#dfb5a7" stroke-width="1.5">
+  <path d="M736 184v-18h7v-7h9v7h6v18z" fill="#b47b76"/><path d="M768 184v-24h6v-7h10v7h6v24z" fill="#a28caa"/>
+  <path d="M803 184v-17h6v-11h9v11h8v17z" fill="#caa174"/><path d="M846 184v-21h7v-6h13v6h6v21z" fill="#839f93"/>
+  <path d="M886 184v-20h8v-6h7v6h6v20z" fill="#aa728d"/>
+  <path d="M747 201h24l-12 12v11m-8 0h15 M783 201h24l-12 13v10m-8 0h15" fill="none"/>
+  <path d="M838 206h25l-4 19h-16z M873 205h26q-2 12-12 13v7m-9 0h18" fill="none"/>
+ </g>
+ <path d="M710 264h219v35H710Z" fill="#855b6e" stroke="#b98a87" stroke-width="2"/><path d="M700 263h238v11H700z" fill="#c2978c"/>
+ <path d="M744 280h139m-123 7h113" stroke="#ae7e83" stroke-width="2"/>
+ <path d="M680 293l26 65m74-62 22 67m74-68v66m69-66v65" opacity=".2" stroke="#e7afa0" stroke-width="2"/>
+</g>
+
+
+</svg><button class="sceneSecret" type="button" data-action="secret" aria-label="翻开后柜里的小册子"><svg viewBox="0 0 28 29" aria-hidden="true"><g transform="rotate(-10 14 15)"><path d="M5 4h15l3 3v17H6q-3 0-3-3V7q0-3 2-3Z" fill="#514055" stroke="#ac829e" stroke-width="1"/><path d="M5 23h17m-16-2V5" fill="none" stroke="#cfaa8a" stroke-width="1"/><path d="M14 9l1.5 3.1 3.3 1.4-3.3 1.4-1.5 3.1-1.4-3.1-3.3-1.4 3.3-1.4Z" fill="#bc987e"/></g></svg></button><button id="studioPet" class="scenePet" type="button" aria-label="和路过的小动物聊天" hidden><svg viewBox="-16 -12 74 54" aria-hidden="true"><g id="petDrawing">
+<ellipse cx="20" cy="31" rx="29" ry="6" fill="#2e2330" opacity=".5"/>
+<path id="petCat" d="M2 22Q-13 22-7 14M0 25Q1 10 17 12Q18 6 24 7l4-7 6 9q12 8 4 17q-4 5-15 5H8q-9 0-8-6z" fill="#dbab87" stroke="#f4c6a0" stroke-width="3" stroke-linecap="round"/>
+<path id="petBird" class="hide" d="M0 24q4-23 24-15q8-1 14 6l8 4-10 4q-7 12-23 7z M15 29v6m9-6v6" fill="#d4a678" stroke="#f0c396" stroke-width="2"/>
+<path id="petDog" class="hide" d="M0 26q-8-18 8-15h12l5-10 6 5 8-5 6 12q4 14-14 18H8q-7 0-8-5Z" fill="#d5aa75" stroke="#efd0a6" stroke-width="2"/>
+<path id="petRabbit" class="hide" d="M1 26Q-2 12 15 11q2-12 9-20q8-2 5 14q3-16 10-14q5 4-2 20q12 8 4 15q-4 5-15 5H9q-7 0-8-5Z" fill="#d5bcb7" stroke="#f4d6c4" stroke-width="2"/>
+<path d="M29 17h1m8 0h1" stroke="#39242e" stroke-width="2.8" stroke-linecap="round"/>
+</g></svg></button>
+</div></div>
+<svg id="bench" viewBox="0 0 630 394" role="img" aria-label="调饮杯及杯中液体">
+<defs>
+
+
+<linearGradient id="glassSkin"><stop stop-color="#fff1de" stop-opacity=".31"/><stop offset=".39" stop-color="#fff0df" stop-opacity=".06"/><stop offset=".76" stop-color="#ffe0c2" stop-opacity=".11"/><stop offset="1" stop-color="#fff0da" stop-opacity=".32"/></linearGradient>
+
+<clipPath id="labClip"><path id="clipD"/></clipPath>
+</defs>
+<ellipse cx="315" cy="371" rx="114" ry="13" fill="#221827" opacity=".64"/>
+<g id="cupArt">
+<path id="cupSide" fill="none" stroke="#f5cdb6" stroke-width="3.5" stroke-linecap="round" opacity=".7"/>
+<path id="cupBody" fill="url(#glassSkin)" stroke="#ffd5c2" stroke-width="2" opacity=".87"/>
+<g clip-path="url(#labClip)">
+<g id="liquidArt"></g>
+<g id="iceArt"></g>
+<g id="bubbles" class="hide" stroke="#fff6da" stroke-width="1.4" fill="none" opacity=".75"><circle class="bubble" cx="287" cy="315" r="3"/><circle class="bubble" cx="309" cy="290" r="4"/><circle class="bubble" cx="348" cy="296" r="2.5"/><circle class="bubble" cx="330" cy="322" r="2.5"/><circle class="bubble" cx="324" cy="274" r="3"/><circle class="bubble" cx="295" cy="303" r="2"/></g>
+<path id="glassShine" stroke="#fff2df" stroke-width="2" stroke-linecap="round" opacity=".31" fill="none"/>
+</g>
+<ellipse id="rim" fill="none" stroke="#ffdfce" stroke-width="2.15" opacity=".85"/>
+<g id="garnishArt"></g>
+</g>
+<g id="steam" class="hide" fill="none" stroke="#fff1dc" stroke-width="2.8" stroke-opacity=".63" stroke-linecap="round"><path class="warmVap" d="M300 196q-13-15-2-25t-2-21"/><path class="warmVap" d="M325 190q12-13 1-22t3-17"/></g>
+<g id="pourBottle" class="hide"><path d="M-25-45H24V1H9V20H-9V1H-25Z" fill="#d0a4ac" stroke="#f1c4ae" stroke-width="2"/><path id="pourLabel" d="M-22-34H20V-9H-22Z" fill="#db9d9a"/></g>
+<path id="pourStream" class="hide stream" fill="none" stroke-linecap="round" stroke-width="6"/>
+<g id="toolArt" class="hide" stroke="#ffe1c6" stroke-width="4" fill="none" stroke-linecap="round"><path d="M0 0l-15 86"/><ellipse cx="-17" cy="87" rx="7" ry="4"/></g>
+<text x="18" y="378" fill="#ffd6af" opacity=".78" font-family="Georgia" font-size="15" letter-spacing="3">VIVI LAB</text>
+</svg>
+<div class="onstage"><span id="cupBadge" class="badge"></span><span id="volumeBadge" class="badge"></span></div>
+</div>
+<div class="studioButtons" aria-label="店铺互动"><button type="button" data-action="decor">🪴 装修</button></div>
+<button class="studioBook" id="sceneBook" data-action="ideas" type="button"><span aria-hidden="true">📔</span> 灵感册</button>
+<nav class="sceneNav" aria-label="也可以点选店景位置"><button type="button" data-scene-to="0" aria-pressed="false">窗边</button><button type="button" data-scene-to="1" aria-pressed="true">吧台</button><button type="button" data-scene-to="2" aria-pressed="false">后柜</button></nav>
+<div class="petTalk" id="petTalk" hidden role="status"><p id="petLine"></p><footer><button type="button" id="keepThought">听个灵感</button><button type="button" id="petDone">回见啦</button></footer></div>
+</div>
+<div class="layerLegend" id="legend" aria-label="本杯液体层次"></div>
+<div class="deckTools">
+<button type="button" data-action="cups" class="quickGlass" aria-label="换杯型">🥃 换杯</button>
+<button type="button" id="ice">加冰</button>
+<button type="button" data-action="garnish">点缀</button>
+<details class="drawer" id="toolDrawer">
+<summary>工具</summary>
+<div class="drawerPanel toolrow"><button type="button" id="temperature">做热</button><button type="button" id="stir">搅拌</button><button type="button" id="shake">摇匀</button><button type="button" id="undo">撤销</button><button type="button" id="reset">整杯重来</button><button type="button" data-action="book">配方本</button><button type="button" data-action="help">玩法</button></div>
+</details>
+</div>
+<section class="deckPour" aria-label="倒液控制">
+<div class="pourLabel"><span><b id="ingredientName" class="pourName"></b><small id="ingredientHint"></small></span><div class="styleButtons" aria-label="两种倒法"><button type="button" id="slow" aria-pressed="true">沿杯壁倒</button><button type="button" id="fast" aria-pressed="false">直接倒</button></div></div>
+<div class="amountLine"><details class="drawer" id="amountDrawer"><summary id="amountLabel">用量 40 ml</summary><div class="drawerPanel amountPanel"><div id="fixed" class="fixedChoices"></div>
+<label for="volume">倒入量</label><input type="range" id="volume" min="5" max="160" step="5" value="40"><output id="selectedMl" for="volume"></output>
+</div></details></div>
+<div class="pourActions"><button id="measured" class="primary" type="button">倒入 40 ml</button><button id="hold" type="button" aria-label="按住倒，松手停止">按住倒</button><button id="judge" type="button">试饮评分</button></div>
+</section></section>
+<div class="supplyColumn">
+<section class="board card" id="shelf" aria-label="原料与倒液控制">
+<div class="shelfTop"><h2>原料架</h2><small id="stockLabel"></small><div class="miniSwitches"><button id="searchToggle" type="button" aria-controls="search" aria-expanded="false">搜索</button></div></div>
+<input class="search" type="search" id="search" placeholder="找茉莉茶、金酒、焦糖…" aria-label="搜索原料" hidden>
+<nav class="filters" id="categories" aria-label="可左右滑动的原料分类" tabindex="0"></nav>
+<div id="ingredients" class="ingredients" role="region" aria-label="可单独上下滚动的原料选项"></div>
+</section>
+</div>
+</main></div>
+<dialog id="modal" aria-labelledby="modalTitle"><header class="modalHead"><h2 id="modalTitle"></h2><button type="button" id="closeModal">关闭</button></header><div id="modalBody" class="modalBody"></div></dialog><div id="toast" class="toast" role="status" hidden></div>
+<script>
+(()=>{'use strict';
+// Each row: id, name, color, sweet, tart, bitter, body, intensity, ABV %, flavor tags, density.
+const groupRows={
+coffee:{name:'咖啡',icon:'☕',items:[
+['espresso','意式浓缩','#5e3023',0,2,9,7,10,0,'coffee roast',1.025],
+['coldbrew','冷萃','#79503d',0,2,5,4,6,0,'coffee roast',1.008],
+['coffee','美式咖啡','#a27358',0,1,4,2,5,0,'coffee roast',1.005],
+['decaf','低因浓缩','#67402e',0,2,7,6,8,0,'coffee roast',1.022],
+['pour-over','手冲咖啡','#9a6247',0,3,4,3,6,0,'coffee roast',1.008],
+['moka','摩卡壶咖啡','#65382e',0,2,7,6,8,0,'coffee roast',1.017]
+]},
+tea:{name:'茶',icon:'🍵',items:[
+['jasmine','茉莉绿茶','#ced585',0,1,2,2,5,0,'tea floral',1.005],
+['earl','伯爵红茶','#bf764b',0,2,3,2,6,0,'tea citrus',1.009],
+['oolong','乌龙茶','#cdb069',0,1,3,3,6,0,'tea roast',1.007],
+['blacktea','锡兰红茶','#aa5d3a',0,2,4,3,6,0,'tea roast',1.008],
+['matcha','抹茶液','#71994d',0,1,6,5,9,0,'tea green',1.025],
+['hojicha','焙茶液','#896245',0,1,4,4,8,0,'tea roast',1.022],
+['osmath','桂花乌龙','#d8ae61',1,1,2,2,6,0,'tea floral',1.011],
+['hibiscus','洛神花茶','#c04967',0,7,1,2,8,0,'tea floral berry',1.008],
+['genmaicha','玄米茶','#b0a96a',0,1,2,3,5,0,'tea roast green',1.010]
+]},
+milk:{name:'奶与植物奶',icon:'🥛',items:[
+['whole','全脂牛奶','#eee6d1',2,0,0,8,4,0,'dairy creamy',1.034],
+['oat','燕麦奶','#dec5a2',3,0,0,6,5,0,'creamy oat',1.027],
+['coconut','椰奶','#f6e8ca',3,0,0,7,7,0,'creamy tropical',1.029],
+['soy','豆乳','#e7d4b1',2,0,1,6,6,0,'creamy soy',1.026],
+['cream','淡奶油','#ffefce',2,0,0,10,5,0,'dairy creamy',1.015],
+['condensed','炼乳','#fff0bd',10,0,0,10,9,0,'dairy creamy sweet',1.310]
+]},
+fruit:{name:'果汁和果浆',icon:'🍓',items:[
+['lime','青柠汁','#c8dc8a',0,10,1,1,10,0,'citrus',1.030],
+['lemon','柠檬汁','#f7df84',1,10,1,1,10,0,'citrus',1.033],
+['grape','红葡萄汁','#a55b91',8,3,0,4,7,0,'berry',1.064],
+['berry','黑加仑桑葚汁','#713661',4,7,1,3,9,0,'berry',1.051],
+['rasp','覆盆子果浆','#b84766',4,7,1,5,9,0,'berry',1.060],
+['straw','草莓果浆','#d9617b',6,4,0,5,9,0,'berry',1.070],
+['passion','西番莲果浆','#efa849',4,9,0,5,10,0,'tropical citrus',1.065],
+['pine','菠萝汁','#f2bf65',6,5,0,4,8,0,'tropical',1.051],
+['lychee','荔枝汁','#f5d9cc',7,2,0,3,7,0,'floral tropical',1.055],
+['orange','橙汁','#ed9c49',5,6,0,4,8,0,'citrus',1.048],
+['apple','青苹果汁','#d7d99a',5,5,0,3,7,0,'green',1.045],
+['peach','白桃汁','#efb9a7',7,2,0,4,7,0,'floral',1.060],
+['mango','芒果汁','#edb04c',8,3,0,6,9,0,'tropical mango',1.076],
+['grapefruit-juice','西柚汁','#e9a08a',3,8,3,2,8,0,'citrus',1.045],
+['sour-cherry','酸樱桃汁','#932c53',4,8,1,3,8,0,'berry',1.053]
+]},
+syrup:{name:'糖浆与利口',icon:'🍯',items:[
+['simple','糖浆','#f3d293',10,0,0,6,5,0,'sweet',1.236],
+['caramel','焦糖酱','#a76442',10,0,2,7,9,0,'roast sweet',1.250],
+['vanilla','香草糖浆','#eec79c',9,0,0,5,8,0,'creamy sweet',1.225],
+['rose','玫瑰糖浆','#d76d8e',9,1,0,5,9,0,'floral sweet',1.245],
+['lavender','薰衣草糖浆','#b796cf',8,0,1,4,9,0,'floral sweet',1.235],
+['melon','蜜瓜糖浆','#a5cd77',9,0,0,5,9,0,'green tropical sweet',1.226],
+['cocoa','巧克力酱','#743d2e',8,0,4,8,9,0,'roast sweet',1.200],
+['honey','蜂蜜糖浆','#deaa54',10,1,0,6,8,0,'floral sweet',1.230],
+['gren','石榴糖浆','#cf484e',9,3,0,4,8,0,'berry sweet',1.239],
+['maple','枫糖浆','#b87f52',9,0,1,5,9,0,'roast sweet',1.228],
+['brown-sugar','黑糖糖浆','#80503b',10,0,1,6,8,0,'sweet roast',1.24],
+['osmanthus-syrup','桂花糖浆','#d6a053',9,0,0,5,8,0,'floral sweet',1.225],
+['triple','橙味利口酒','#f1bd87',8,1,1,4,9,30,'citrus sweet',1.070],
+['violet','紫罗兰利口酒','#9771c7',8,0,1,4,10,20,'floral sweet',1.105],
+['blue','蓝橙利口酒','#419bd0',8,1,0,4,9,22,'citrus sweet',1.115],
+['coffeel','咖啡利口酒','#6f4537',8,0,4,6,10,20,'coffee roast sweet',1.106],
+['elderflower','接骨木花利口酒','#ecd79e',8,1,0,4,8,20,'floral sweet',1.090],
+['amaretto','杏仁利口酒','#b5724d',8,0,1,5,9,24,'roast sweet nut',1.105]
+]},
+spirit:{name:'酒与开胃酒',icon:'🍸',items:[
+['gin','伦敦干金酒','#ecebd6',0,0,2,2,10,40,'herbal spirit',0.950],
+['vodka','伏特加','#e4f0f2',0,0,0,2,7,40,'spirit clean',0.950],
+['rum','白朗姆','#f8e6c9',1,0,0,3,8,40,'spirit tropical',0.954],
+['darkrum','黑朗姆','#a46c45',2,0,2,5,10,40,'spirit tropical roast',0.966],
+['tequila','银龙舌兰','#efe4c6',0,0,2,3,10,40,'spirit green',0.955],
+['whisky','威士忌','#b47a43',0,0,3,5,10,43,'spirit roast',0.950],
+['brandy','白兰地','#a16240',1,0,1,6,10,40,'spirit roast',0.954],
+['aper','橙味开胃酒','#e77b58',6,1,5,4,8,11,'citrus herbal',1.046],
+['vermouth','干味美思','#c2be8c',2,2,3,3,8,18,'herbal',0.985]
+]},
+clear:{name:'气泡与其他',icon:'🫧',items:[
+['water','冷水','#c8dce4',0,0,0,0,0,0,'neutral',1.000],
+['soda','气泡水','#c5e6dd',0,1,0,0,2,0,'bubbles',1.001],
+['tonic','汤力水','#d8edc5',4,1,3,1,5,0,'bubbles herbal',1.033],
+['ginger','姜汁汽水','#eac69d',6,3,1,2,7,0,'bubbles spiced',1.040],
+['cocos','椰子水','#efe6ca',3,1,0,2,4,0,'tropical',1.015],
+['cola','可乐','#69413e',8,2,2,2,7,0,'bubbles spiced caramel',1.043]
+]}};
+const ING={};Object.entries(groupRows).forEach(([group,v])=>v.items.forEach(([id,n,c,s,a,b,body,flavor,abv,tags,density])=>{ING[id]={id,n,c,s,a,b,body,flavor,abv,tags:tags.split(' '),group,density}}));
+// Keep the retired mixer readable in older saved drinks, but not selectable or searchable.
+const STOCK=Object.values(ING);
+ING.grapefruit={id:'grapefruit',n:'西柚汽水',c:'#efaea5',s:5,a:5,b:3,body:2,flavor:6,abv:0,tags:['bubbles','citrus'],group:'clear',density:1.040,retired:true};
+
+const GARNISH={
+ lemon:{n:'柠檬片',e:'🍋',tag:'citrus',color:'#f6d070'},rose:{n:'玫瑰花瓣',e:'🌹',tag:'floral',color:'#da6b91'},
+ mint:{n:'薄荷枝',e:'🌿',tag:'herbal',color:'#81b797'},berry:{n:'一颗莓果',e:'🫐',tag:'berry',color:'#936899'},
+ cocoa:{n:'可可粉',e:'🍫',tag:'roast',color:'#905137'},orange:{n:'橙皮卷',e:'🍊',tag:'citrus',color:'#ed9c56'},
+ sugar:{n:'糖边',e:'✨',tag:'sweet',color:'#f4caa8'},cream:{n:'奶油帽',e:'🤍',tag:'creamy',color:'#fff0dc'},
+ flower:{n:'可食用花',e:'🌸',tag:'floral',color:'#ed9dae'},pine:{n:'菠萝角',e:'🍍',tag:'tropical',color:'#f1c475'}
+};
+const CUPS={
+ espresso:{n:'浓缩小瓷杯',cap:90,type:'coffee',body:'M258 276Q264 347 296 350H335Q367 346 375 276Z',rim:[316,276,59,10],y:350,side:'M370 290q46-12 40 15q-3 22-45 19 M252 356q60 16 134 0'},
+ ceramic:{n:'宽口珐琅杯',cap:280,type:'coffee',body:'M223 232Q236 353 273 355H354Q393 350 408 232Z',rim:[315,232,93,12],y:355,side:'M403 251q58-17 52 30q-6 34-61 23 M222 359q92 17 192 0'},
+ vienna:{n:'维也纳带柄杯',cap:240,type:'coffee',body:'M241 210Q242 257 265 317Q278 342 302 342H330Q356 340 368 312Q390 255 389 210Z',rim:[315,210,74,11],y:342,side:'M384 230q50-13 46 25q-4 35-56 30 M310 342v15m10-15v15m-37 1h64'},
+ highball:{n:'直身高球杯',cap:350,type:'fizz',body:'M254 194L264 355Q315 368 366 355L376 194Z',rim:[315,194,61,11],y:362,side:'M271 208l7 133m81-134-7 139'},
+ collins:{n:'高脚冰茶杯',cap:320,type:'fizz',body:'M245 198Q251 297 277 332Q289 343 315 343Q341 343 354 328Q379 291 385 198Z',rim:[315,198,70,11],y:343,side:'M315 343v21m-33 3h66'},
+ rocks:{n:'切面矮杯',cap:230,type:'spirit',body:'M238 251L252 347Q315 369 378 347L393 251Z',rim:[315,251,78,11],y:357,side:'M254 273l17 69m13-65 11 72m56-69-13 70m39-76-17 70'},
+ coupe:{n:'复古碟形杯',cap:180,type:'spirit',body:'M218 241Q233 302 315 318Q397 302 412 241Z',rim:[315,241,97,11],y:318,side:'M315 317v44m-42 5q42-11 84 0'},
+ martini:{n:'V 形马天尼杯',cap:170,type:'spirit',body:'M222 223L315 322L408 223Z',rim:[315,223,93,11],y:322,side:'M315 321v41m-40 5q40-10 80 0'},
+ tumbler:{n:'双层玻璃杯',cap:290,type:'all',body:'M237 213L252 351Q315 365 378 351L393 213Z',rim:[315,213,78,11],y:359,side:'M250 228l16 110m112-110-15 112'}
+};
+const TICKETS=[
+{id:'berry',who:'小鹿',portrait:'🧥',line:'「冰的。想喝一杯莓果气泡，酸要比甜明显。我还要开车。」',hard:['zero','cold','bubbles'],tag:'berry',sweet:[1.65,2.35],acid:[2.65,3.45],bitter:[0,.7],body:[.7,2.1],strength:[0,0],fill:[.68,.91],glass:['highball','collins'],finish:['berry','lemon','mint'],trim:'酸甜有反差，气泡别搅没了。'},
+{id:'coffee',who:'阿棠',portrait:'🎧',line:'「热的咖啡，奶多一点，咖啡香还是要喝得到。可以有焦糖，但别像糖浆。」',hard:['coffee','warm','creamy'],tag:'coffee',sweet:[1.8,3.0],acid:[.18,.9],bitter:[1.40,2.50],body:[6.7,8.15],strength:[0,0],fill:[.68,.90],glass:['vienna','ceramic'],finish:['cream','cocoa'],trim:'奶感要厚，留一点明显的咖啡苦。'},
+{id:'tea',who:'林一',portrait:'📷',line:'「茶香明显的冰饮，淡一点，有点果香。不要奶，也不要酒。」',hard:['tea','cold','nodairy','zero'],tag:'tea',sweet:[.55,1.45],acid:[1.3,2.45],bitter:[.7,2.3],body:[1.25,2.9],strength:[0,0],fill:[.65,.91],glass:['collins','highball','tumbler'],finish:['lemon','flower','mint'],trim:'用茶当主角，果汁别盖过它。'},
+{id:'floral',who:'Mia',portrait:'🪭',line:'「花香鸡尾酒，但我不想喝得像香水。清爽偏酸，不要牛奶，也别加冰块在杯里。」',hard:['cocktail','nodairy','noice'],tag:'floral',sweet:[2.0,3.15],acid:[2.8,4.2],bitter:[.3,1.4],body:[2.0,3.8],strength:[13,21],fill:[.67,.91],glass:['coupe','martini'],finish:['rose','lemon','flower'],trim:'花香点到为止，酸味比甜味先到。'},
+{id:'whisky',who:'晚班客',portrait:'🌙',line:'「有威士忌的偏烈一点，少甜，杯里来点冰。不要花里胡哨。」',hard:['whisky','cold'],tag:'roast',sweet:[.55,1.55],acid:[0,.8],bitter:[1.1,2.9],body:[3.0,5.3],strength:[23,34],fill:[.53,.80],glass:['rocks'],finish:['orange'],trim:'安静地喝得到威士忌；少一点甜，别填满杯。'},
+{id:'coconut',who:'南南',portrait:'📚',line:'「冰的、要椰香，口感像甜品但别很甜。不加牛奶或淡奶油，也不要酒。」',hard:['cold','coconut','nodairy','zero'],tag:'tropical',sweet:[2.2,3.0],acid:[.05,1.35],bitter:[0,1.1],body:[4.4,6.9],strength:[0,0],fill:[.65,.92],glass:['tumbler','collins','rocks'],finish:['pine','flower'],trim:'椰奶留足，果汁只加一点。'},
+{id:'long',who:'阿祁',portrait:'🧣',line:'「冰的，有金酒和气泡，酒味不要太重。最好带点柑橘。」',hard:['cold','bubbles','cocktail','gin'],tag:'citrus',sweet:[1.6,3.2],acid:[1.0,2.4],bitter:[1.1,2.5],body:[.7,2.7],strength:[7,12],fill:[.66,.93],glass:['highball','collins'],finish:['lemon','orange','mint'],trim:'柑橘只提香，不要做成一杯酸汁。'},
+{id:'green',who:'佩佩',portrait:'🪴',line:'「我想要冰抹茶奶饮。抹茶可以苦一点，别拿一大堆糖盖住。不喝酒。」',hard:['cold','matcha','creamy','zero'],tag:'green',sweet:[1.6,2.8],acid:[.06,.7],bitter:[1.6,3.3],body:[5.6,7.9],strength:[0,0],fill:[.66,.91],glass:['tumbler','highball','rocks'],finish:['cream','flower'],trim:'抹茶先保有一点苦，再让奶收尾。'}
+];
+
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), sum=(list,f)=>list.reduce((a,x)=>a+f(x),0);
+const empty=(cup='highball')=>({cup,components:[],ice:0,temp:'room',method:'none',garnish:[],overflow:0,events:[]});
+const clone=x=>JSON.parse(JSON.stringify(x));
+const ml=w=>sum(w.components,x=>x.ml), iceSpace=w=>w.ice*18, full=w=>((ml(w)+iceSpace(w))/CUPS[w.cup].cap), remain=w=>Math.max(0,CUPS[w.cup].cap-ml(w)-iceSpace(w));
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const tint=(a,b,r)=>'#'+hex(a).map((x,i)=>Math.round(x*(1-r)+hex(b)[i]*r).toString(16).padStart(2,'0')).join('');
+const layer=(k,n)=>({id:k,ml:n,color:ING[k].c,density:ING[k].density,bubbles:ING[k].tags.includes('bubbles'),label:ING[k].n});
+function merge(a,b){const n=a.ml+b.ml,r=b.ml/n;return {id:'mixed',ml:n,color:tint(a.color,b.color,r),density:a.density*(1-r)+b.density*r,bubbles:a.bubbles||b.bubbles,label:'混合层'}}
+function layers(w,extra=null){
+ const list=[];for(const k of [...w.events,...(extra?[extra]:[])]){
+ if(k.type==='mix'){if(list.length){const combined=list.reduce(merge);list.splice(0,list.length,combined)}continue}
+ if(k.type!=='pour'||k.ml<=0)continue;
+ const add=layer(k.id,k.ml), top=list.at(-1);
+ if(top&&(!k.slow||add.density>top.density+.072)){list[list.length-1]=merge(top,add)}
+ else if(top&&top.id===add.id){top.ml+=add.ml}
+ else if(list.length<6)list.push(add);
+ else list[list.length-1]=merge(top,add);
+ }return list
+}
+function applyPour(w,id,request,slow){
+ if(!ING[id]||!Number.isFinite(request)||request<=0||w.components.length>=18)return 0;
+ const actual=Math.min(Math.round(request),remain(w));if(actual<=0)return 0;
+ w.overflow+=Math.max(0,Math.round(request)-actual);
+ w.components.push({id,ml:actual});w.events.push({type:'pour',id,ml:actual,slow});return actual
+}
+const SECRET=[
+ {id:'milano',name:'米兰日落',clue:'橙色褪下去的时候，最后一点气泡才亮起来。',cup:'highball',ice:[2,4],garnish:'orange',method:'stir',rows:[['orange',45],['aper',45],['vermouth',15],['lemon',5,1],['soda',50]],style:'afterMix'},
+ {id:'poison',name:'毒药',clue:'看着像一封坏消息，入口倒是先尝到浆果。',cup:'rocks',ice:[1,2],garnish:'berry',method:'shake',rows:[['darkrum',30],['coldbrew',20],['berry',30],['lime',10],['maple',5,1]],style:'unified'},
+ {id:'rosenight',name:'玫瑰夜',clue:'花香要轻，茶香要留到夜深。',cup:'coupe',ice:[0,0],garnish:'rose',method:'shake',rows:[['gin',35],['lychee',30],['oolong',25],['lemon',15],['rose',5,1]],style:'unified'},
+ {id:'monet',name:'莫奈日出',clue:'这里的太阳，是从杯底升起来的。',cup:'collins',ice:[1,3],garnish:'flower',method:'none',rows:[['gren',5,1],['peach',40],['jasmine',30],['rum',25],['lime',10],['soda',40]],style:'sunrise'},
+ {id:'chanson',name:'紫色香颂',clue:'它的颜色很轻，像唱片上一句唱完就停的尾音。',cup:'martini',ice:[0,0],garnish:'lemon',method:'stir',rows:[['gin',30],['vermouth',10],['violet',10,2],['grape',30],['lemon',5,1]],style:'unified'}
+];
+function matchSecret(d){
+ if(d.overflow||d.temp==='hot'||d.garnish.length!==1)return null;
+ const totals=Object.create(null);
+ for(const c of d.components)totals[c.id]=(totals[c.id]||0)+c.ml;
+ const stack=layers(d),ev=d.events,lastMix=ev.map(e=>e.type).lastIndexOf('mix');
+ return SECRET.find(q=>{
+  if(q.cup!==d.cup||q.method!==d.method||q.garnish!==d.garnish[0]||d.ice<q.ice[0]||d.ice>q.ice[1]||Object.keys(totals).length!==q.rows.length)return false;
+  if(!q.rows.every(([id,ml,tol=5])=>totals[id]>0&&Math.abs(totals[id]-ml)<=tol))return false;
+  if(q.style==='unified')return stack.length===1&&lastMix===ev.length-1;
+  if(q.style==='afterMix')return stack.length===2&&stack[1].id==='soda'&&lastMix>=0&&!ev.slice(0,lastMix).some(e=>e.id==='soda')&&ev.slice(lastMix+1).every(e=>e.type==='pour'&&e.id==='soda'&&e.slow);
+  return lastMix===-1&&stack.length===3&&stack[0].id==='gren'&&stack[1].id==='mixed'&&stack[2].id==='soda'&&ev[0]?.id==='gren'&&ev[1]?.id==='peach'&&ev.at(-1)?.id==='soda';
+ })||null;
+}
+function secretContents(){
+ const count=SECRET.filter(q=>st.secretBook[q.id]).length;
+ return '<p>后柜的五张酒签。'+count+' / 5 已解锁。</p><div class="secretGrid">'+SECRET.map((q,i)=>{
+  const found=st.secretBook[q.id],g=CUPS[q.cup],glass='<svg viewBox="205 174 220 216" aria-hidden="true"><path d="'+g.body+'" fill="'+(found?'#97697f':'#5a435c')+'" stroke="'+(found?'#f1c693':'#795d76')+'" stroke-width="5"/><path d="'+g.side+'" fill="none" stroke="'+(found?'#f1c693':'#795d76')+'" stroke-width="4"/></svg>';
+  if(!found)return '<div class="secretTile">'+glass+'<h3>酒签 '+(i+1)+' · 未解锁</h3><small>'+safe(q.clue)+'</small></div>';
+  const d=found.cup;
+  const made=d.components.map(c=>ING[c.id].n+' '+c.ml+' ml').join(' · ');
+  const finish=d.garnish.map(k=>GARNISH[k].n).join('、');
+  const actionLayers=d.events.map(e=>e.type==='mix'?(d.method==='shake'?'摇匀':'搅拌'):(e.slow?'沿杯壁倒 ':'直接倒 ')+ING[e.id].n+' '+e.ml+' ml');
+  return '<div class="secretTile">'+glass+'<h3>'+safe(q.name)+'</h3><small>✦ 已解锁 · 试饮 '+found.score+' 分</small><details><summary>看我成功调出的这一版</summary><p>'+safe(g.n+(d.ice?' · 冰 '+d.ice+' 块':' · 无冰'))+'</p><small>'+safe(made)+'</small><p>'+safe(actionLayers.join(' → '))+'</p><small>点缀：'+safe(finish)+'</small></details></div>';
+ }).join('')+'</div>';
+}
+function profile(w){
+ let vol=ml(w),weight={s:0,a:0,b:0,body:0,flavor:0,abv:0},tags={},counts={};
+ for(const x of w.components){const d=ING[x.id];if(!d)continue;for(const k in weight)weight[k]+=d[k]*x.ml;
+ for(const t of d.tags){tags[t]=(tags[t]||0)+x.ml*d.flavor/10;counts[t]=(counts[t]||0)+x.ml}counts[x.id]=(counts[x.id]||0)+x.ml;}
+ const dilute=1+w.ice*.035+(w.method==='shake'&&w.ice?.06:0);
+ for(const k in weight)weight[k]/=Math.max(1,vol*dilute);
+ if(w.garnish.includes('cream'))counts.dairy=(counts.dairy||0)+1;
+ return {...weight,tags,counts,vol,method:w.method,ice:w.ice,kind:w.temp==='hot'?'热':w.ice||w.temp==='cold'?'冰':'常温'}
+}
+const CONDITIONS={
+ zero:['客人明确要无酒精。',p=>(p.abv===0)],nodairy:['这单不能放乳制品。',p=>!(p.counts.dairy||p.counts['cream'])],
+ cold:['客人点的是冰的。',p=>p.kind==='冰'],warm:['客人点的是热的。',p=>p.kind==='热'],noice:['客人不想杯里有冰块。',p=>p.ice===0],
+ bubbles:['气泡基底不够。',p=>(p.counts.bubbles||0)>=p.vol*.27],
+ coffee:['咖啡基底不够。',p=>(p.counts.coffee||0)>=25],
+ creamy:['奶感基底不够。',p=>(p.counts.creamy||0)>=p.vol*.40],
+ tea:['茶要当主要基底。',p=>(p.counts.tea||0)>=p.vol*.48],
+ cocktail:['酒底不够明确。',p=>p.abv>=4],shake:['客人想要摇匀的口感。',p=>p.method==='shake'],
+ whisky:['客人点了威士忌。',p=>(p.counts.whisky||0)>=25],
+ gin:['客人点了金酒。',p=>(p.counts.gin||0)>=20],
+ coconut:['椰奶或椰子水不够。',p=>((p.counts.coconut||0)+(p.counts.cocos||0))>=p.vol*.48],
+ matcha:['需要看得出来的抹茶基底。',p=>(p.counts.matcha||0)>=30]
+};
+function practice(w,p){
+ const tags=p.counts, hot=p.kind==='热';let v;
+ if((tags.bubbles||0)>p.vol*.27)v={tag:'bubbles',sweet:[1.7,3.5],acid:[1.6,3.6],bitter:[0,1.2],body:[.6,3.2],strength:[0,12],fill:[.65,.92],glass:['highball','collins','tumbler'],finish:['berry','lemon','mint','orange','rose','pine','flower'],hard:[]};
+ else if(p.abv>=4)v={tag:'spirit',sweet:[1,3.5],acid:[.6,3.7],bitter:[.25,2.5],body:[1.5,5.4],strength:[8,26],fill:[.60,.91],glass:['rocks','coupe','martini','highball'],finish:['lemon','orange','mint','rose','flower'],hard:[]};
+ else if(tags.coffee)v={tag:'coffee',sweet:tags.creamy?[1.3,3.7]:[0,2.6],acid:[.15,2.2],bitter:tags.creamy?[1.5,3.8]:[2.6,7],body:tags.creamy?[4.7,8.3]:[2.5,7.8],strength:[0,0],fill:[.62,.92],glass:hot?['ceramic','vienna','espresso']:['tumbler','rocks','highball','espresso'],finish:['cream','cocoa','orange'],hard:[]};
+ else if(tags.tea)v={tag:'tea',sweet:[.7,3],acid:[.1,2.8],bitter:[1,3.6],body:[1.2,7],strength:[0,0],fill:[.64,.91],glass:['tumbler','highball','collins','ceramic','vienna'],finish:['flower','lemon','cream','mint'],hard:[]};
+ else v={tag:tags.creamy?'creamy':'citrus',sweet:[1.9,3.4],acid:[.3,2.9],bitter:[0,1.5],body:[2.4,6.5],strength:[0,0],fill:[.65,.92],glass:['highball','collins','tumbler','rocks','ceramic'],finish:['pine','flower','mint','berry','cream'],hard:[]};
+ return v;
+}
+function score(w,t=null){
+ const p=profile(w),goal=t||practice(w,p),notes=[];
+ const failed=goal.hard.filter(k=>!CONDITIONS[k][1](p));
+ const heroMiss=goal.hero&&sum(w.components.filter(x=>x.id===goal.hero.id),x=>x.ml)<goal.hero.min;
+ const garnishMiss=goal.garnish&&!w.garnish.includes(goal.garnish);
+ if(heroMiss)notes.push('客人想喝得出'+ING[goal.hero.id].n+'，现在还不够。');
+ if(garnishMiss)notes.push('客人另外点了'+GARNISH[goal.garnish].n+'。');
+ const avoided=(goal.avoid||[]).filter(k=>w.components.some(c=>c.id===k));
+ if(avoided.length)notes.push('这单不要'+avoided.map(k=>ING[k].n).join('或')+'。');
+ const hardFail=failed.some(k=>['zero','nodairy'].includes(k))||avoided.length>0;
+ const send=failed.map(k=>CONDITIONS[k][0]);notes.push(...send);
+ const totalFlavor=sum(w.components,x=>ING[x.id].flavor*x.ml/10);
+ const focus=(p.tags[goal.tag]||0)/Math.max(1,totalFlavor);
+ const focusMin=goal.focusMin??(t?.id==='floral'?.20:t?.id==='long'?.19:.37);
+ const focusMax=t?.id==='floral'?.65:1;
+ const focusLoss=focus<focusMin?Math.min(15,Math.ceil((focusMin-focus)*35)):focus>focusMax?Math.min(15,Math.ceil((focus-focusMax)*32)):0;
+ if(focusLoss)notes.push(focus>focusMax?'主风味太抢，可以少放一点。':'主风味还不够清楚，少一点会盖住它的配料。');
+ let fit=clamp(45-Math.min(32,failed.length*12)-focusLoss-(heroMiss?9:0)-(garnishMiss?6:0),0,45);
+ let taste=30;
+ for(const [key,n,range,sc] of [['s','甜度',goal.sweet,3.1],['a','酸度',goal.acid,3.15],['b','苦味',goal.bitter,2.6],['body','口感厚度',goal.body,2.2],['abv','酒感',goal.strength,.85]]){
+ const [lo,hi]=range,off=p[key]<lo-1e-8?lo-p[key]:p[key]>hi+1e-8?p[key]-hi:0;
+ if(off){taste-=Math.min(8,Math.ceil(off*sc));notes.push(n+(p[key]<lo?'偏低':'偏高')+'。')}
+ }
+ if(p.flavor<1.65){taste-=3;notes.push('基底太淡，像兑了太多水。')}
+ if((p.counts.dairy||0)&&p.a>4.4){taste-=3;notes.push('酸味和乳脂在这一杯里不协调。')}
+ taste=clamp(taste,0,30);
+ let craft=15;
+ if(full(w)<goal.fill[0]-.000001){craft-=Math.max(1,Math.ceil((goal.fill[0]-full(w))*23));notes.push('液面偏低，可以调整用量或换小一点的杯。')}
+ if(full(w)>goal.fill[1]+.000001){craft-=Math.max(1,Math.ceil((full(w)-goal.fill[1])*30));notes.push('液面太高，杯口留一点空间。')}
+ if(w.overflow){craft-=Math.min(8,Math.ceil(w.overflow/10)+1);notes.push('有液体溢出了。')}
+ if((p.counts.bubbles||0)>0&&w.method==='shake'){craft-=5;notes.push('有气泡的饮品不用摇壶，气泡被打散了。')}
+ if(t?.id==='floral'&&w.method!=='shake'){craft-=3;notes.push('这一杯有果酸和酒底，试试摇匀再出杯。')}
+ craft=clamp(craft,0,15);
+ let look=10;if(!goal.glass.includes(w.cup)){look-=4;notes.push('杯型和饮品不太搭。')}
+ if(w.garnish.some(k=>!goal.finish.includes(k))){look-=2;notes.push('点缀的风味有点抢戏。')}
+ if(w.garnish.length>1&&t?.id==='whisky'){look-=2;notes.push('客人想要干净出杯。')}
+ // Only a near-center taste earns perfection on the refreshed orders; each new order is still built around a proven witness.
+ if(t?.precise&&fit===45&&taste===30&&craft===15&&look===10&&['s','a','b','body','abv'].some((key,i)=>{
+  const [low,high]=[goal.sweet,goal.acid,goal.bitter,goal.body,goal.strength][i];
+  return low>0&&Math.abs(p[key]-(low+high)/2)>(high-low)*.39+1e-8;
+ })){taste--;notes.push('已经很接近；把口味再往这位客人的中心刻度调一点。')}
+ if(!t&&fit===45&&taste===30&&craft===15&&look===10&&(!w.garnish.length||new Set(w.components.map(c=>c.id)).size<3)){
+  craft--;notes.push('这一杯已经很好。想拿满分，可以试着用更完整的配方和一次合适的收尾。');
+ }
+ const parts=[fit,taste,craft,look], total=Math.min(hardFail?39:failed.length?83:100,sum(parts,x=>x));
+ return {total,parts,p,hardFail,notes:[...new Set(notes)],earned:!t||hardFail||total<57?0:total>=96?35:total>=88?28:total>=75?22:15}
+}
+
+
+// A seeded order stream. Recipes are used only to verify that a request is solvable,
+// never as a comparison key for grading. Scores still come from the finished drink.
+const WALKINS=[
+ ['桑榆','🧣'],['路过的摄影师','📷'],['田田','🧵'],['夜游的人','🌙'],['阿屿','🧢'],['猫街邮差','📮'],['来等雨的人','☂️'],['小路','🎒'],['窗边画画的人','🎨'],['夏末','🪻'],['晚班阿南','📚'],['隔壁花店店员','🌿'],['米栗','🎧'],['阿寻','🧥'],['第一次来的客人','👒'],['旧唱片收集者','💿'],['店门口的读书人','📖'],['赶最后一班车的人','🚏'],['以宁','🌂'],['关灯前的客人','🕯️'],['柚子','🍊'],['阿栀','🌼'],['散步到这儿的人','🧺'],['小乔','🫧']
+];
+const ORDER_PLANS=[
+ {k:'berryFizz',old:0,glass:['highball','collins','tumbler'],tag:'berry',flags:['cold','zero','bubbles'],ice:[1,2,3],slots:[[['berry','rasp','straw','grape'],55,90],[['soda'],105,160],[['lime','lemon'],10,30],[['simple','gren','honey'],5,20]],ends:['berry','lemon','mint'],story:'想喝冰的莓果气泡，不加酒。',tip:'果汁和糖浆都可能带甜，想加酸时可以少放一点糖。'},
+ {k:'milkCoffee',old:1,glass:['ceramic','vienna'],altGlass:['tumbler','highball','collins'],tag:'coffee',flags:['coffee','creamy','zero'],hot:true,ice:[1,2],slots:[[['espresso','decaf'],35,65],[['whole','oat','soy'],110,155],[['caramel','vanilla','maple','cocoa'],5,20],[['whole','oat','soy'],0,20]],ends:['cream','cocoa','orange'],story:'想喝有奶感、但还喝得出咖啡香的饮品，不加酒。',tip:'想留住咖啡的苦香，可以先少给一点糖浆。'},
+ {k:'fruitTea',old:2,glass:['collins','highball','tumbler'],tag:'tea',flags:['tea','cold','zero','nodairy'],ice:[1,2,3],slots:[[['jasmine','oolong','earl','osmath','blacktea'],110,155],[['apple','peach','orange','lychee'],25,60],[['lime','lemon'],0,20],[['water','cocos'],25,75]],ends:['lemon','flower','mint'],story:'想喝冰果茶，茶要做主角，不要乳制品或酒。',tip:'先尝试只用一种果汁，让茶香留在前面。'},
+ {k:'floralShake',old:3,glass:['coupe','martini'],tag:'floral',flags:['cocktail','nodairy','noice','shake'],method:'shake',ice:[0],slots:[[['gin','vodka','rum'],45,65],[['rose','violet','lavender'],10,25],[['lime','lemon'],20,40],[['lychee','peach'],20,45],[['simple','water'],0,15]],ends:['rose','lemon','flower'],story:'想喝带点花香的鸡尾酒，摇匀出杯，不要乳制品，也不要在杯里留冰。',tip:'一点花香才有意思，太多容易把柑橘和酒底都盖住。'},
+ {k:'darkOverIce',old:4,glass:['rocks','tumbler'],tag:'roast',flags:['cocktail','cold'],ice:[1,2,3],slots:[[['whisky','brandy','darkrum'],65,95],[['water','oolong','hojicha'],25,60],[['vanilla','caramel','maple'],5,15]],ends:['orange','cocoa'],story:'想喝杯冰的，烘烤香得明显，酒底不要被糖盖住。',tip:'用冷水或茶把酒感拉开一点，比多放糖更合适。'},
+ {k:'coconutCloud',old:5,glass:['tumbler','collins','rocks'],tag:'tropical',flags:['cold','coconut','nodairy','zero'],ice:[1,2,3],slots:[[['coconut'],100,150],[['cocos','water'],35,75],[['peach','pine','passion','lychee'],5,35],[['vanilla','honey'],0,15]],ends:['pine','flower'],story:'想喝冰的椰香奶饮，不要乳制品或酒。',tip:'想要厚一点就留足椰奶；果汁只做轻轻一笔。'},
+ {k:'longGin',old:6,glass:['highball','collins'],tag:'citrus',flags:['cold','bubbles','cocktail','gin'],ice:[1,2,3],slots:[[['gin'],35,55],[['tonic','soda','ginger'],120,165],[['lime','lemon','orange'],10,25],[['water','simple'],5,25]],ends:['lemon','orange','mint'],story:'想喝有金酒的冰气泡，带点柑橘香。',tip:'汤力水本身有甜和苦，换成气泡水时酸甜会跟着变。'},
+ {k:'greenMilk',old:7,glass:['tumbler','highball','rocks'],tag:'green',flags:['cold','matcha','creamy','zero'],ice:[1,2,3],slots:[[['matcha'],45,80],[['whole','oat','soy'],100,155],[['water','coconut'],0,25],[['simple','vanilla','honey'],5,15]],ends:['cream','flower'],story:'想喝冰抹茶奶饮，不喝酒，奶香里还要尝得出抹茶。',tip:'抹茶液本身带苦，先别用糖浆把它藏起来。'},
+ {k:'roastTea',old:2,glass:['ceramic','vienna','tumbler'],tag:'roast',flags:['tea','creamy','zero','nodairy'],hot:true,ice:[1,2],slots:[[['hojicha','oolong'],65,115],[['oat','soy'],75,135],[['vanilla','maple','simple'],0,15],[['water'],0,30]],ends:['flower','cocoa'],story:'想喝有烘烤香的茶奶饮，别放乳制品，也不加酒。',tip:'焙茶和燕麦奶都有轻烘的味道，两边不用同时放很多。'},
+ {k:'garden',old:0,glass:['highball','collins','tumbler'],tag:'tropical',flags:['cold','bubbles','zero'],ice:[1,2,3],slots:[[['passion','pine','lychee','mango'],45,85],[['soda','ginger'],110,150],[['lime','lemon'],0,25],[['melon','vanilla','simple'],5,15]],ends:['pine','lemon','mint'],story:'想喝冰的热带果味气泡，不加酒。',tip:'芒果和荔枝会比西番莲更甜，换果汁时也要换糖量。'},
+ {k:'coldCoffee',old:1,glass:['highball','collins','tumbler'],tag:'coffee',flags:['cold','coffee','zero','nodairy'],ice:[1,2,3],slots:[[['coldbrew','espresso','coffee'],90,130],[['soda','water'],55,120],[['orange','grapefruit-juice'],15,40],[['simple','maple','caramel'],0,15]],ends:['orange','lemon','cocoa'],story:'想试一杯冰咖啡，有一点果香，不加奶、也不要酒。',tip:'果味可以很轻，只要第一口仍然是咖啡就好。'},
+ {k:'teaSpirit',old:3,glass:['rocks','coupe','tumbler'],tag:'tea',flags:['tea','cocktail','nodairy'],ice:[0,1,2],slots:[[['jasmine','earl','oolong'],75,120],[['gin','rum','vodka'],30,55],[['lime','lemon','apple'],10,35],[['rose','honey','vanilla','gren'],5,15]],ends:['orange','rose','flower'],story:'想喝有茶香的鸡尾酒，不加乳制品，酒底不要把茶盖过去。',tip:'茶汤的苦和酒的苦会叠起来，适量果酸能提亮。'}
+];
+const clampN=(x,a,b)=>Math.min(b,Math.max(a,x));
+function rng32(seed){
+ let n=seed>>>0||0x9e3779b9;
+ return ()=>{n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)/4294967296};
+}
+function keySeed(seed,n){return (seed^Math.imul(n+17,0x85ebca6b)^0x27d4eb2f)>>>0}
+const pickR=(r,a)=>a[Math.min(a.length-1,Math.floor(r()*a.length))];
+const amountR=(r,min,max)=>min+5*Math.floor(r()*(1+Math.floor((max-min)/5)));
+const MORE_WALKINS=[['阿翎','🪶'],['小青','📗'],['纪然','🧣'],['雨停才走的人','☂️'],['小闻','🎧'],['夜班电台听众','📻'],['许迟','🕰️'],['余白','🖋️'],['桥桥','🌉'],['刚下课的同学','📓'],['给花换水的人','🌷'],['抱旧相机的人','🎞️'],['宁栀','🌿'],['阿澄','🍊'],['临窗读信的人','✉️'],['沿街散步的人','🧺']];
+const EXTRA_PLANS=[
+ {k:'floralFizz',old:2,glass:['highball','collins','tumbler'],tag:'floral',flags:['cold','bubbles','zero','nodairy'],ice:[1,2,3],slots:[[['jasmine','osmath','hibiscus'],65,110],[['soda','tonic'],70,110],[['lychee','peach'],30,60],[['rose','lavender','honey'],5,15]],ends:['rose','flower','lemon'],story:'想喝一杯有花香的冰气泡，不加酒或奶。',tip:'花香可以从茶和果汁来，不必倒很多花香糖浆。'},
+ {k:'teaNight',old:3,glass:['coupe','martini','rocks'],tag:'citrus',flags:['cocktail','nodairy','noice'],ice:[0],slots:[[['gin','brandy','rum'],40,55],[['earl','oolong','blacktea'],35,55],[['lemon','orange','lime'],15,30],[['triple','honey','simple'],5,15]],ends:['lemon','orange'],story:'想喝一杯带柑橘和茶香的酒，杯里不要冰，也不要奶。',tip:'茶香淡就少用甜味料，别让果酸压过茶。'},
+ {k:'nightCoffee',old:4,glass:['rocks','tumbler'],tag:'coffee',flags:['cocktail','cold','coffee'],ice:[1,2],slots:[[['darkrum','whisky','brandy'],35,65],[['coldbrew','espresso'],40,70],[['water','oolong'],15,45],[['coffeel','maple','caramel'],5,15]],ends:['orange','cocoa'],story:'想喝冰咖啡鸡尾酒，喝得到咖啡，不像糖水。',tip:'冷萃打底，咖啡利口酒只拿来补香。'},
+ {k:'redTea',old:2,glass:['collins','highball','tumbler'],tag:'tea',flags:['cold','tea','nodairy','zero'],ice:[1,2,3],slots:[[['blacktea','hibiscus','earl'],100,150],[['berry','rasp','grape'],30,55],[['water','cocos'],20,50],[['honey','gren','simple'],5,15]],ends:['berry','lemon','flower'],story:'想要冰的浆果茶，茶底要清楚，不加奶或酒。',tip:'如果果香已经很浓，别再用糖浆堆第二种甜味。'}
+];
+const freshQuiet=['今天散步走得有点远。','刚合上一本书，想先不赶时间。','窗边的灯刚亮，正适合喝一杯。','我今天来得比约定还早。','我在街对面就看见这里的灯了。','刚走进门，还在想喝什么。','菜单先不用拿给我。','今天不赶时间，想听你的建议。','我想找个能看见窗外的位子。','你家吧台看起来什么都能调。'];
+const regularVoices=[
+ ['我还是坐原来那张椅子。','今天没开车也还是想喝无酒精的。','等朋友的时候我最爱坐窗边。'],
+ ['耳机先摘下来，好好喝一杯。','忙完终于能坐下来了。','上次那杯我记得，今天想换个风味。'],
+ ['今天没带相机，想认真喝一杯。','窗玻璃有点雾，拍照反而好看。','你家小柜子好像换了个摆法。'],
+ ['今晚不想照着菜单点。','我想先闻到一点香味。','今天的灯看起来特别暖。'],
+ ['离打烊还早吧？我就坐一小会儿。','刚下晚班，想喝点味道认得出来的。','外头凉，店里还是老样子。'],
+ ['我还带着上次那本书。','我坐最安静的那个角落就好。','这两天总想到你家那张卡座。'],
+ ['外套先不脱，我一会儿还要出去。','我从那条有树的路绕过来的。','今天走了一大圈，最后还是走到这儿。'],
+ ['窗边那盆植物又多了一片叶。','想坐一会儿，等脑子慢下来。','我差点以为今天不营业。']
+];
+const avoidFlavors={berry:['grape','straw','rasp','lemon'],coffee:['maple','caramel','vanilla','orange'],tea:['peach','lychee','apple','rose','rasp'],floral:['rose','lavender','lychee','peach'],roast:['maple','caramel','vanilla'],tropical:['mango','melon','pine','ginger'],citrus:['orange','grapefruit-juice','tonic','lime'],green:['vanilla','honey','soy']};
+const DIAL=0.45;
+function around(x,delta,max=10){return [Math.max(0,x-delta*DIAL),Math.min(max,x+delta*DIAL)]}
+function suggestCondition(tag,volume,slot){
+ if(tag==='coffee'||tag==='tea')return Math.min(35,Math.max(16,Math.floor(volume*.19)));
+ if(slot.group==='spirit')return Math.min(25,Math.max(12,Math.floor(volume*.13)));
+ return Math.min(35,Math.max(10,Math.floor(volume*.11)));
+}
+function guestFor(r,plan,returning,n){
+ if(returning){
+  const old=TICKETS[plan.old];return {who:old.who,portrait:old.portrait};
+ }
+ const p=pickR(r,WALKINS);return {who:p[0],portrait:p[1]};
+}
+const quietOpen=['刚路过，想试一杯。','第一次来，听说你会按口味调。','今天想喝点不一样的。','我坐窗边慢慢等，你按这个口味来就好。','我想带一杯走，帮我想想。'];
+const returnOpen=['今天想换一种喝法。','又来啦，今天的口味有点不一样。','你家那张卡座我还记得。这回我想试另一杯。','上次坐得太舒服了。今天我有个新想法。'];
+function words(p){
+ const sweet=p.s<1.2?'甜味很轻':p.s<2.15?'偏淡甜':p.s<3.15?'甜度适中':'想喝得甜润些';
+ const acid=p.a<.75?'不要明显的酸味':p.a<1.65?'一点酸就好':p.a<2.85?'带点清楚的酸':'酸味要明显';
+ const body=p.body<2.1?'口感要清爽':p.body<4.4?'别太厚重':'口感厚一点';
+ const bitter=p.b>3.35?'可以带明显苦香':p.b>1.75?'可以有一点苦香':'苦味别太重';
+ return [sweet,acid,body,bitter];
+}
+function buildWitness(r,plan,temperatureChoice){
+ let flags=[...plan.flags],ice=pickR(r,plan.ice),temp=ice?'cold':'room',glass=plan.glass;
+ if(plan.hot&&temperatureChoice){
+  ice=0;temp='hot';flags.push('warm');
+ }else if(plan.hot){
+  ice=Math.max(1,ice);temp='cold';flags.push('cold');glass=plan.altGlass||['tumbler','collins','highball'];
+ }
+ const rows=plan.slots.map(([options,min,max])=>({id:pickR(r,options),ml:amountR(r,min,max)})).filter(x=>x.ml);
+ if(plan.k==='milkCoffee'){
+  const milk=rows[1];
+  if(rows[3]&&['whole','oat','soy'].includes(rows[3].id))rows[3].id=milk.id;
+ }
+ const volume=sum(rows,x=>x.ml),cap=volume+ice*18;
+ const fit=glass.filter(k=>cap/CUPS[k].cap>=.52&&cap/CUPS[k].cap<=.89);
+ if(!fit.length)return null;
+ const w=empty(pickR(r,fit));w.ice=ice;w.temp=temp;
+ for(const row of rows)applyPour(w,row.id,row.ml,true);
+ if(plan.method){w.method=plan.method;w.events.push({type:'mix'})}
+ return {w,flags,glass:fit};
+}
+function altFor(w,goal){
+ const b=w.components;
+ const signature=d=>JSON.stringify(Object.entries(d.components.reduce((a,z)=>(a[z.id]=(a[z.id]||0)+z.ml,a),{})).sort());
+ const sig=signature(w);
+ for(let i=0;i<b.length;i++)for(const shift of [-5,5])for(const offset of [-1,0,1]){
+  const x=empty(w.cup);x.ice=w.ice;x.temp=w.temp;x.method=w.method;x.garnish=[...w.garnish];
+  for(let j=0;j<b.length;j++){const add= j===i?shift:j===(i+1)%b.length?offset*5:0;applyPour(x,b[j].id,Math.max(0,b[j].ml+add),true);}
+  if(w.method!=='none')x.events.push({type:'mix'});
+  if(!x.overflow&&signature(x)!==sig&&score(x,goal).total===100)return x;
+ }
+ return null
+}
+function generatedOrder(seed,n,withProof=false,refresh=false){
+ const r=rng32(keySeed(seed,n));
+ if(n<8)return {ticket:TICKETS[n],proof:null,alternate:null};
+ const returning=n%5===0||r()<.36, reprise=n%7===0;
+ let plan=pickR(r,refresh?[...ORDER_PLANS,...EXTRA_PLANS]:ORDER_PLANS);
+ const guest=refresh&&returning&&r()<.54?(() => {
+  const eligible=TICKETS.filter((t,i)=>(i!==0||plan.flags.includes('zero')));
+  const old=pickR(r,eligible);return {who:old.who,portrait:old.portrait};
+ })():refresh&&!returning?(() => {const p=pickR(r,[...WALKINS,...MORE_WALKINS]);return {who:p[0],portrait:p[1]}})():guestFor(r,plan,returning,n);
+ if(reprise){
+  const t= TICKETS[(n+Math.floor(r()*TICKETS.length))%TICKETS.length];
+  const hello=refresh?pickR(r,regularVoices[TICKETS.indexOf(t)]):'还是想喝熟悉的口味。';
+  return {ticket:{...t,title:'老样子',line:'「'+hello+'」 '+t.line},proof:null,alternate:null};
+ }
+ for(let attempt=0;attempt<135;attempt++){
+  if(refresh&&(attempt===45||attempt===86))plan=pickR(r,[ORDER_PLANS[0],ORDER_PLANS[2],ORDER_PLANS[9]]);
+  const b=buildWitness(r,plan,r()<.55);if(!b)continue;
+  const w=b.w,p=profile(w),cap=full(w),fr=sum(w.components,x=>ING[x.id].flavor*x.ml/10);
+  const share=(p.tags[plan.tag]||0)/Math.max(1,fr);
+  if(share<.20)continue;
+  const chooseHero=r()<.38;
+  const candidates=w.components.filter(x=>x.ml>=25&&x.id!=='water'&&x.id!=='soda');
+  const hero=chooseHero&&candidates.length?pickR(r,candidates):null;
+  const accents=words(p), listing=returning?returnOpen:quietOpen;
+  const style=plan.hot?(w.temp==='hot'?'做热一点。':'做成冰的。'):'';
+  const garnish=r()<.30?pickR(r,plan.ends):null;
+  if(garnish)w.garnish=[garnish];
+  const title=(returning?'熟客回访':'随机新客');
+  const oldIndex=TICKETS.findIndex(t=>t.who===guest.who);
+  const first=refresh?pickR(r,returning&&oldIndex>=0?[...regularVoices[oldIndex],...listing]:[...listing,...freshQuiet]):pickR(r,listing);
+  const exclusions=(avoidFlavors[plan.tag]||[]).filter(id=>!w.components.some(c=>c.id===id));
+  const avoid=refresh&&exclusions.length&&r()<.43?[pickR(r,exclusions)]:[];
+  const extra=(avoid.length?'今天不要'+ING[avoid[0]].n+'。':'')+(garnish?'最后帮我加个'+GARNISH[garnish].n+'。':'');
+  const line='「'+first+plan.story+style+(hero?'希望喝得出'+ING[hero.id].n+'。':'')+accents[0]+'，'+accents[1]+'，'+accents[2]+'。'+(refresh?'':extra)+'」';
+  const follow=refresh&&extra?'「对了，'+extra+'」':'';
+  const g={id:'g-'+n.toString(36)+'-'+(attempt+1).toString(36),generated:true,tag:plan.tag,who:guest.who,portrait:guest.portrait,title,line,follow,avoid,precise:refresh,
+   hard:b.flags,hero:hero?{id:hero.id,min:suggestCondition(plan.tag,p.vol,ING[hero.id])}:null,garnish,
+   focusMin:clampN(share-.115,.15,.57),sweet:around(p.s,.205),acid:around(p.a,.22),bitter:around(p.b,.195),body:around(p.body,.26),strength:p.abv===0?[0,0]:around(p.abv,.8,100),
+   fill:[Math.max(.47,cap-.075),Math.min(.93,cap+.075)],glass:plan.glass.includes(w.cup)?plan.glass:plan.altGlass||[w.cup],finish:plan.ends,
+   trim:plan.tip+' 想要的是：'+accents.join('、')+'。'};
+  if(hero&&g.hero.min>hero.ml)g.hero.min=hero.ml;
+  if(score(w,g).total!==100)continue;
+  const alt=altFor(w,g);if(!alt)continue;
+  return {ticket:g,proof:withProof?w:null,alternate:withProof?alt:null};
+ }
+ // A known solvable legacy order is the bounded fallback, rather than serving a broken challenge.
+ const t=TICKETS[plan.old];return {ticket:{...t,title:'熟客回访',line:'「今天还是想喝之前那种口味。」 '+t.line},proof:null,alternate:null};
+}
+const $=id=>document.getElementById(id), svgSet=(id,k,v)=>$(id).setAttribute(k,String(v)), show=(id,ok)=>$(id).classList.toggle('hide',!ok);
+const safe=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key='vivi-dedicated-drinklab-v1';
+const blank=()=>({mode:'lab',guest:0,balance:0,best:0,scored:0,paidFor:-1,book:[],orderSeed:0,legacyOrder:null,studioDecor:{},inspiration:[],visitIndex:0,lastVisitor:-1,petRecent:[],secretBook:{},orderRefreshFrom:null,draft:{lab:empty(),order:empty()}});
+function load(){try{const old=JSON.parse(localStorage.getItem(key));return old&&old.draft&&old.book&&old.draft.lab&&old.draft.order?{...blank(),...old,studioDecor:{...(old.studioDecor??{})},inspiration:Array.isArray(old.inspiration)?old.inspiration:[],visitIndex:Number.isInteger(old.visitIndex)&&old.visitIndex>=0?old.visitIndex:0}:blank()}catch{return blank()}}
+const st=load(), w=()=>st.draft[st.mode];
+if(!Array.isArray(st.petRecent))st.petRecent=[];
+for(const entry of st.inspiration)if(typeof entry?.message==='string'&&entry.message.includes('西柚汽水'))entry.message=entry.message.replace(/西柚汽水/g,'西柚汁和气泡水');
+if(!st.secretBook||typeof st.secretBook!=='object')st.secretBook={};
+if(!Number.isInteger(st.orderRefreshFrom)){st.orderRefreshFrom=st.guest>=8?st.guest+1:8;persist()}
+
+let ticketAt=-1,cachedTicket=null;
+function ticket(){
+ if(ticketAt!==st.guest||!cachedTicket){
+  ticketAt=st.guest;
+  cachedTicket=st.legacyOrder?.at===st.guest?TICKETS[st.legacyOrder.index]:generatedOrder(st.orderSeed,st.guest,false,st.guest>=st.orderRefreshFrom).ticket;
+ }
+ return cachedTicket;
+}
+let cat='fruit',id='berry',slow=true,quantity=40,history={lab:[],order:[]},working=null,raf=0,toastTimer=0,panel='',recent=null,bookName='',catPet=0;
+function persist(){try{localStorage.setItem(key,JSON.stringify(st))}catch{}}
+if(!Number.isInteger(st.orderSeed)||st.orderSeed<=0){
+ if(st.guest>=8&&(st.draft.order.components.length||st.paidFor===st.guest))st.legacyOrder={at:st.guest,index:st.guest%TICKETS.length};
+ try{st.orderSeed=crypto.getRandomValues(new Uint32Array(1))[0]||1547638488}catch{st.orderSeed=Math.floor(Math.random()*4294967295)||1547638488}
+ persist();
+}
+function commit(){persist();render()}
+function motion(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}
+function say(s){const e=$('toast');e.textContent=s;e.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.hidden=true,3200)}
+function snapshot(){const a=history[st.mode];a.push(clone(w()));if(a.length>22)a.shift()}
+function switching(){if(working){say('等这一步结束再切换。');return false}return true}
+function fitDeck(){
+ const mobile=typeof matchMedia==='function'&&matchMedia('(max-width: 750px)').matches;
+ const vb=mobile?'62 83 506 309':'0 0 630 394';
+ const h=Math.ceil($('benchDeck').getBoundingClientRect().height);if(h)$('shelf').style.setProperty('--deck-height',h+'px');
+ if($('bench').getAttribute('viewBox')!==vb)$('bench').setAttribute('viewBox',vb);
+}
+window.addEventListener('resize',fitDeck);requestAnimationFrame(fitDeck);
+if(typeof ResizeObserver==='function')new ResizeObserver(fitDeck).observe($('benchDeck'));
+function foldDrawers(){for(const k of ['toolDrawer','amountDrawer'])$(k).open=false}
+for(const [a,b] of [['toolDrawer','amountDrawer'],['amountDrawer','toolDrawer']]){
+ $(a).addEventListener('toggle',()=>{if($(a).open)$(b).open=false});
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.drawer'))foldDrawers()},{passive:true});
+function mode(m){if(!switching()||st.mode===m)return;st.mode=m;recent=null;close();commit()}
+function changeCategory(k){if(!groupRows[k]||!switching())return;cat=k;$('search').value='';if(ING[id].group!==k){id=groupRows[k].items[0][0];quantity=ING[id].group==='syrup'?10:40}
+ renderShelf(true);renderControls()}
+function selectIngredient(k){if(!ING[k]||ING[k].retired||!switching())return;id=k;quantity=ING[id].group==='syrup'?10:ING[id].group==='spirit'?30:40;renderShelf();renderControls()}
+function getCup(k){if(!CUPS[k]||!switching())return;if(w().cup===k){close();return}
+ if(ml(w())+iceSpace(w())>CUPS[k].cap){say('这只杯装不下。先减量或整杯重来。');return}
+ snapshot();w().cup=k;close();commit();say('换成 '+CUPS[k].n+'。')}
+function ice(){if(!switching())return;if(w().ice===5){say('最多 5 块冰。撤销可以拿掉最后一步。');return}if(remain(w())<18){say('杯里已经没地方放冰。');return}
+ snapshot();w().ice++;w().temp='cold';commit();$('cupArt').classList.remove('swish');void $('cupArt').getBoundingClientRect();$('cupArt').classList.add('swish')}
+function temp(){if(!switching())return;if(w().ice){say('杯里有冰块，先撤销加冰或换一杯。');return}
+ snapshot();w().temp=w().temp==='hot'?'room':'hot';commit()}
+function garnish(k){if(!GARNISH[k]||!switching())return;if(!ml(w())){say('先倒好饮品，再加点缀。');return}
+ if(w().garnish.includes(k)){snapshot();w().garnish=w().garnish.filter(x=>x!==k)}else{if(w().garnish.length>=2){say('最多两个点缀，先取消一个。');return}snapshot();w().garnish.push(k)}
+ commit();drawPanel()}
+function mix(k){if(!switching()||!ml(w()))return;snapshot();w().method=k;w().events.push({type:'mix'});commit();
+ $('cupArt').classList.remove('swish');void $('cupArt').getBoundingClientRect();$('cupArt').classList.add('swish');show('toolArt',true);
+ svgSet('toolArt','transform','translate(344 '+(CUPS[w().cup].rim[1]-50)+') rotate(11)');setTimeout(()=>show('toolArt',false),550);
+ say(k==='shake'?'摇匀了。含气泡的基底摇过会失去一部分气泡。':'搅匀后，液体合成一层。')}
+function undo(){if(!switching())return;const prev=history[st.mode].pop();if(prev){st.draft[st.mode]=prev;commit();say('撤销了上一步。')}}
+function reset(force=false){if(!switching())return;if(force===true){snapshot();st.draft[st.mode]=empty(w().cup);close();commit();return}open('reset')}
+function startPour(amount,hold){
+ if(working||!ING[id])return;
+ if(w().components.length>=18){say('这杯已倒了 18 次。先试饮，或撤销一步。');return}
+ if(remain(w())<=0){say('杯满了。先撤销或换大一点的杯。');return}
+ working={id,slow,hold,amount,start:performance.now(),preview:0};renderControls();raf=requestAnimationFrame(onFrame);
+}
+function onFrame(now){
+ if(!working)return;const op=working;
+ const dt=Math.max(0,now-op.start);
+ const p=op.hold?Math.min(remain(w()),dt*(op.slow?.052:.105)):Math.min(remain(w()),op.amount*clamp(dt/Math.min(1050,490+op.amount*3.4)));
+ op.preview=p;art({type:'pour',id:op.id,ml:p,slow:op.slow});
+ $('volumeBadge').textContent=Math.round(ml(w())+p)+' / '+CUPS[w().cup].cap+' ml';
+ $('hold').textContent=op.hold?'松手 · '+Math.round(p)+' ml':'按住倒';
+ if((op.hold&&p>=remain(w()))||(!op.hold&&dt>=Math.min(1050,490+op.amount*3.4))){completePour();return}
+ raf=requestAnimationFrame(onFrame);
+}
+function completePour(cancel=false){
+ if(!working)return;cancelAnimationFrame(raf);const op=working;working=null;
+ const amount=op.hold?Math.round(op.preview):op.amount;
+ if(!cancel&&amount>0){snapshot();const spilled=amount>remain(w());applyPour(w(),op.id,amount,op.slow);commit();if(spilled)say('倒过头了，有一点溢出。可以撤销。');return}
+ render();
+}
+$('hold').addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();$('hold').setPointerCapture?.(e.pointerId);startPour(null,true)});
+$('hold').addEventListener('pointerup',()=>{if(working?.hold)completePour()});
+$('hold').addEventListener('pointercancel',()=>{if(working?.hold)completePour(true)});
+$('hold').addEventListener('lostpointercapture',()=>{if(working?.hold)completePour(true)});
+$('hold').addEventListener('click',e=>{if(e.detail===0)startPour(quantity,false)});
+$('hold').addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&working)completePour(true)});
+function choose(n){quantity=clamp(+n,5,160);renderControls()}
+function renderShelf(resetList=false){
+ const strip=$('categories'), listView=$('ingredients'), left=strip.scrollLeft, top=resetList?0:listView.scrollTop;
+ $('stockLabel').textContent=STOCK.length+' 种 · 分类横滑';
+ $('categories').innerHTML=Object.entries(groupRows).map(([k,g])=>'<button type="button" data-category="'+k+'" aria-pressed="'+(k===cat)+'">'+g.icon+' '+g.name+'</button>').join('');
+ const q=$('search').value.trim().toLowerCase();
+ const list=q?STOCK.filter(x=>(x.n+' '+x.id).toLowerCase().includes(q)):groupRows[cat].items.map(row=>ING[row[0]]);
+ // Balance row lengths rather than put an orphan tile at the bottom.
+ const n=list.length, rows=[];
+ for(let offset=0;offset<n;offset+=3){
+  if(!q&&cat==='syrup'&&offset>0&&list[offset].abv&&!list[offset-1].abv)rows.push('<div class="shelfDivider">利口酒 · 含酒精</div>');
+  rows.push('<div class="ingredientRow">'+list.slice(offset,offset+3).map(g=>'<button type="button" data-ingredient="'+g.id+'" aria-pressed="'+(g.id===id)+'"><i class="dot" aria-hidden="true" style="background:'+g.c+'"></i><span class="ingredientName">'+g.n+'</span>'+(g.abv?' <small>酒</small>':'')+'</button>').join('')+'</div>');
+ }
+ listView.innerHTML=rows.join('')||'<p class="muted">没找到原料，试试少输几个字。</p>';
+ strip.scrollLeft=left;listView.scrollTop=top;
+}
+function hint(g){
+ const terms=[];if(g.a>=6)terms.push('酸度高');if(g.s>=7)terms.push('甜度高');if(g.b>=5)terms.push('苦感明显');if(g.body>=6)terms.push('口感厚');if(g.tags.includes('bubbles'))terms.push('带气泡');if(g.abv)terms.push('含酒精');return terms.join(' · ')||'适合做清爽基底';
+}
+function renderControls(){
+ const g=ING[id], vol=ml(w()), lock=!!working;
+ $('ingredientName').textContent=g.n;$('ingredientHint').textContent=hint(g);$('volume').value=quantity;$('selectedMl').textContent='已选 '+quantity+' ml';$('amountLabel').textContent='用量 '+quantity+' ml';
+ $('fixed').innerHTML=[10,20,40,60,100].map(n=>'<button type="button" data-qty="'+n+'" aria-pressed="'+(n===quantity)+'" '+(lock?'disabled':'')+'>'+n+' ml</button>').join('');
+ $('measured').textContent='倒入 '+quantity+' ml';
+ $('hold').textContent=working?.hold?'松手停止':'按住倒';$('hold').disabled=lock&&!working?.hold;
+ for(const key of ['measured','volume','slow','fast','stir','shake','reset','judge','ice','temperature','undo'])$(key).disabled=lock||(key==='judge'||key==='stir'||key==='shake'?vol<=0:key==='undo'?!history[st.mode].length:false);
+ $('slow').setAttribute('aria-pressed',String(slow));$('fast').setAttribute('aria-pressed',String(!slow));
+ $('temperature').textContent=w().temp==='hot'?'放凉':'做热';$('ice').textContent='加冰'+(w().ice?' · '+w().ice:'');
+}
+function fitTicket(){
+ const node=$('ticketLine'),more=node.scrollHeight>node.clientHeight+2;
+ $('ticketScrollHint').hidden=!more||node.scrollTop+node.clientHeight>=node.scrollHeight-2;
+ node.tabIndex=more?0:-1;
+ if(more)node.setAttribute('aria-label','客人完整台词，可在框内上下滑动');else node.removeAttribute('aria-label');
+}
+$('ticketLine').addEventListener('scroll',fitTicket,{passive:true});
+window.addEventListener('resize',fitTicket);
+function render(){
+ const p=w(),g=CUPS[p.cup],o=ticket(),order=st.mode==='order';
+ $('wallet').textContent='零钱 ¥'+st.balance+'　｜　最高 '+st.best;
+ $('labMode').setAttribute('aria-pressed',String(!order));$('orderMode').setAttribute('aria-pressed',String(order));
+ $('portrait').textContent=order?o.portrait:'🧪';$('portrait').setAttribute('aria-label',order?'问'+o.who+'一句':'怎么寻找灵感');renderStudio();
+ $('ticketName').textContent=order?o.who+' · 第 '+(st.guest+1)+' 单'+(o.title?' · '+o.title:''):'自由研发';
+ const speech=$('ticketLine'),line=order?(o.line+(o.follow?' '+o.follow:'')):'想做什么都行。调好后试饮，满意就存进自己的配方本。';
+ if(speech.textContent!==line){speech.textContent=line;speech.scrollTop=0}
+ fitTicket();
+ $('judge').textContent=order?'端给客人':'试饮评分';$('cupBadge').textContent=g.n+' · '+profile(p).kind;
+ $('volumeBadge').textContent=ml(p)+' / '+g.cap+' ml'+(p.ice?' · 冰 '+p.ice+' 块':'');
+ const a=layers(p);
+ $('legend').innerHTML=a.length?a.map((l,i)=>'<span><i class="dot" style="background:'+l.color+'"></i>'+(i+1)+' · '+l.label+' '+l.ml+' ml</span>').join(''):'<small>从原料架选一种饮品基底，倒进杯里。</small>';
+ art();renderShelf();renderControls();
+}
+function drawGarnish(k,x,y,i,a){
+ const c=GARNISH[k].color;
+ if(k==='sugar')return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="10" fill="none" stroke="'+c+'" stroke-width="4" stroke-dasharray="2 3"/>';
+ const tx=x+(i%2?a*.58:-a*.58),ty=y+1;
+ let shape='';
+ if(k==='lemon'||k==='pine'||k==='orange')shape='<path d="M-17 2Q-19-17-2-20Q12-20 17-3Z" fill="'+c+'" stroke="#ffebaa" stroke-width="2"/><path d="M0-3l-10-12m10 12 5-13m-5 13 12-6" stroke="#fff0bf" opacity=".75" fill="none"/>';
+ else if(k==='mint')shape='<path d="M0 4q-19-10-18-25q16-4 20 19q6-15 19-13q5 16-21 19z" fill="'+c+'" stroke="#c8dfad" stroke-width="1.5"/>';
+ else if(k==='cream')shape='<path d="M-20 6q0-9 12-10q-1-8 12-9q-1-7 4-13q12 9 6 16q12 7 7 16Z" fill="'+c+'" stroke="#f2d7b0" stroke-width="1.5"/>';
+ else if(k==='cocoa')shape='<g fill="'+c+'"><circle cx="-11" cy="-3" r="2"/><circle cx="9" cy="0" r="2"/><circle cx="5" cy="-9" r="2.3"/><circle cx="-3" cy="2" r="2.4"/></g>';
+ else if(k==='berry')shape='<circle cx="-3" cy="-5" r="10" fill="'+c+'" stroke="#b9a2be" stroke-width="1.5"/><circle cx="8" cy="-10" r="9" fill="#596d9c" stroke="#a49cc4"/>';
+ else shape='<g fill="'+c+'" stroke="#ffd2bb" stroke-width="1"><ellipse cx="0" cy="-13" rx="7" ry="10"/><ellipse cx="9" cy="-6" rx="9" ry="7"/><ellipse cx="-9" cy="-6" rx="9" ry="7"/><ellipse cx="0" cy="0" rx="7" ry="8"/></g><circle cx="0" cy="-7" r="4" fill="#ffdda9"/>';
+ return '<g transform="translate('+tx+' '+ty+')">'+shape+'</g>';
+}
+function art(extra=null){
+ const p=w(),g=CUPS[p.cup], [cx,ty,rx,ry]=g.rim;
+ svgSet('cupBody','d',g.body);svgSet('clipD','d',g.body);svgSet('cupSide','d',g.side);
+ for(const [k,v] of Object.entries({cx,cy:ty,rx,ry}))svgSet('rim',k,v);
+ svgSet('glassShine','d','M'+(cx-rx*.80)+' '+(ty+18)+'l8 '+((g.y-ty)*.58));
+ const stack=layers(p,extra),v=sum(stack,l=>l.ml),wetStretch=v?1+Math.min(iceSpace(p),v*.34)/v:1;
+ const span=Math.max(22,g.y-ty-2);let y=g.y,bg='';
+ for(const l of stack){const height=Math.max(.25,l.ml*span/g.cap*wetStretch);const top=Math.max(ty,y-height);
+ bg+='<rect x="208" y="'+top+'" width="214" height="'+Math.max(0,y-top+.22)+'" fill="'+l.color+'" fill-opacity=".93"/><ellipse cx="315" cy="'+top+'" rx="105" ry="3" fill="'+tint(l.color,'#fff0d0',.15)+'" fill-opacity=".68"/>';y=top}
+ $('liquidArt').innerHTML=bg;
+ let cubes='';for(let i=0;i<p.ice;i++){const xx=[-.46,.05,.44,-.22,.29][i]*rx+cx,yy=Math.max(ty+20,Math.min(g.y-23,y+30)-Math.floor(i/3)*28+(i%2?9:0));cubes+='<rect x="'+(xx-14)+'" y="'+(yy-13)+'" width="27" height="25" rx="6" transform="rotate('+[-15,11,-7,18,-12][i]+' '+xx+' '+yy+')" fill="#d0f3ff" fill-opacity=".29" stroke="#e1f9ff" stroke-opacity=".85" stroke-width="1.4"/>'}
+ $('iceArt').innerHTML=cubes;$('garnishArt').innerHTML=p.garnish.map((k,i)=>drawGarnish(k,cx,ty,i,rx)).join('');
+ show('bubbles',stack.some(l=>l.bubbles)&&p.method!=='shake');svgSet('bubbles','transform','translate(0 '+clamp(y-248,-29,36)+')');
+ show('steam',p.temp==='hot'&&v>10);svgSet('steam','transform','translate(0 '+(y-215)+')');
+ show('pourBottle',!!extra);show('pourStream',!!extra);
+ if(extra){const toX=extra.slow?cx+rx*.68:cx;svgSet('pourLabel','fill',ING[extra.id].c);svgSet('pourBottle','transform','translate('+(toX+65)+' '+(ty-59)+') rotate(64)');svgSet('pourStream','stroke',ING[extra.id].c);svgSet('pourStream','d','M'+(toX+46)+' '+(ty-49)+' Q'+toX+' '+(ty-21)+' '+toX+' '+Math.max(ty+8,y+1))}
+}
+function open(n){foldDrawers();hideTalk();panel=n;drawPanel();if(!$('modal').open)$('modal').showModal()}
+function close(){panel='';if($('modal').open)$('modal').close()}
+function judge(){
+ if(!switching()||!ml(w()))return;
+ if(ml(w())<20){say('留一点试饮量，至少倒 20 ml。');return}
+ const r=score(w(),st.mode==='order'?ticket():null),order=st.mode==='order';
+ const earned=order&&st.paidFor!==st.guest?r.earned:0;
+ if(earned){st.balance+=earned;st.paidFor=st.guest}
+ st.best=Math.max(st.best,r.total);st.scored++;const found=order?null:matchSecret(w()),first=found&&!st.secretBook[found.id];
+ if(first)st.secretBook[found.id]={cup:clone(w()),score:r.total};
+ recent={r,earned,order,person:order?ticket().who:'内部试饮',cup:clone(w()),found,first};
+ commit();
+ if(first){const c=$('cupArt');c.classList.remove('unlockFlash');void c.getBoundingClientRect();c.classList.add('unlockFlash');
+  }
+ open('score')
+}
+function next(){if(!switching()||st.mode!=='order')return;st.guest++;st.legacyOrder=null;st.draft.order=empty(w().cup);history.order=[];recent=null;close();commit()}
+function saveRecipe(){if(!recent)return;
+ const d=recent.cup, n=$('saveName')?.value.trim().slice(0,23)||'VIVI 特调 '+(st.book.length+1);
+ if(st.book.length>=25){say('配方本最多保存 25 杯。可以删除一杯再存。');return}
+ st.book.unshift({name:n,cup:clone(d),score:recent.r.total});persist();say('已保存「'+n+'」。');open('book')
+}
+function loadRecipe(i){const q=st.book[i];if(!q||!switching())return;
+ snapshot();st.draft[st.mode]=clone(q.cup);close();commit();say('已在吧台复刻「'+q.name+'」。')}
+function drawPanel(){
+ const mt=$('modalTitle'),body=$('modalBody'), labels={cups:'杯架 · 选杯',garnish:'出杯小碟 · 选点缀',help:'VIVI 吧台怎么玩',book:'我的配方本',score:'这一杯的评分',reset:'要重新做这一杯吗？',decor:'装修这家店',ideas:'VIVI 灵感册',secret:'VIVI神秘酒单解锁挑战',guest:'和客人聊口味'};if(!labels[panel])return;
+ mt.textContent=labels[panel];let out='';
+ if(panel==='cups'){out='<small>冰块会占容量。装不下时不能直接换小杯。</small><div class="cupGrid">'+Object.entries(CUPS).map(([k,g])=>'<button type="button" data-cup="'+k+'" aria-pressed="'+(w().cup===k)+'"><svg viewBox="190 180 250 205" aria-hidden="true"><path d="'+g.body+'" stroke="#ffe1bd" stroke-width="8" fill="#b18b9c"/><path d="'+g.side+'" stroke="#ffe1bd" stroke-width="8" fill="none"/></svg>'+g.n+'<br><small>'+g.cap+' ml</small></button>').join('')+'</div>'}
+ if(panel==='garnish')out='<small>最多点两样；再点一次就取消。点缀不是越多越好。</small><div class="chips">'+Object.entries(GARNISH).map(([k,g])=>'<button type="button" data-garnish="'+k+'" aria-pressed="'+w().garnish.includes(k)+'">'+g.e+' '+g.n+'</button>').join('')+'</div>';
+ if(panel==='decor'||panel==='ideas')out=studioContents(panel);
+ if(panel==='secret')out=secretContents();
+ if(panel==='guest'){const q=ticket();out='<p>'+safe(q.line+(q.follow?' '+q.follow:''))+'</p><small>'+safe(q.who)+'补了一句：'+safe(q.trim)+'</small>';if(q.generated){
+  const keys=[['甜度',q.sweet],['酸度',q.acid],['苦味',q.bitter],['醇厚',q.body]];
+  if(q.strength[1]>0)keys.push(['酒感',q.strength]);
+  out+='<details class="card"><summary>看这位客人的口味刻度</summary><p class="muted">只给风味目标，不告诉你用哪种原料和多少毫升。</p><div class="scoreDetail calc">'+keys.map(([label,a])=>'<span>'+label+' '+a[0].toFixed(2)+'–'+a[1].toFixed(2)+'</span>').join('')+'</div></details>';
+ }}
+ if(panel==='reset')out='<p>会倒掉这只杯里的液体、冰块和点缀，配方本和营业收入不变。</p><button type="button" class="primary" data-action="resetYes">清空这一杯</button>';
+ if(panel==='help')out='<h3>这间店怎么走</h3><p>只在原料架内上下滑，杯子和倒液键固定；奶、茶、酒分类横滑。横滑画面能看窗边与后柜，也可以点店景下方的按钮。吧台右边的小册子会保存灵感。用游戏零钱买装饰；小动物和客人会给风味灵感。</p><h3>怎么倒出层次</h3><p>先放密度高的糖浆或果浆，再沿杯壁慢倒奶、茶或气泡水。直接倒会融合上层，搅拌和摇匀会融合整杯。最多可保留 6 层；客人没要分层时不必堆层数。</p><h3>怎么拿高分</h3><p>接单先认清无酒精、冷热等要求，再根据酸甜、浓淡决定用量。呈现只有 10 分，不能补掉错的口味。试饮和虚拟营业不涉及真实优惠。</p>'+(st.mode==='order'?'<button type="button" data-action="next">这单先跳过</button>':'');
+ if(panel==='book')out=st.book.map((q,i)=>'<div class="notebookRow"><div><h3>'+safe(q.name)+'</h3><small>'+q.score+' 分 · '+CUPS[q.cup.cup].n+' · '+safe(q.cup.components.map(x=>ING[x.id].n+' '+x.ml+' ml').join('、'))+'</small></div><div class="chips"><button type="button" data-recipe="'+i+'">复刻</button><button type="button" data-remove="'+i+'" aria-label="删除 '+safe(q.name)+'">删除</button></div></div>').join('')||'<p>还没有存过配方。试饮评分以后就能存一杯。</p>';
+ if(panel==='score'&&recent){
+ const {r,order,person,earned}=recent,p=r.p;
+ const note=r.hardFail?'这杯得重做，客人的硬要求没对上。':r.total===100?'这就是我想喝的那杯。':r.total>=90?'很接近我想喝的。还有一个小地方能再调。':r.total>=75?'这杯可以，再做一版会更好。':'这杯跟我想的不太一样，试试换比例。';
+ out='<div class="bottleCard"><div><span class="scoreNum">'+r.total+'</span> / 100</div><b>'+(earned?'入账 ¥'+earned:order?'本次未新增收入':'只记研发成绩')+'</b></div><p>'+safe(person)+'：「'+note+'」</p><div class="scoreDetail">'+[order?'贴合要求':'风格匹配','口味平衡','制作','呈现'].map((k,i)=>'<span>'+k+' '+r.parts[i]+' / '+[45,30,15,10][i]+'</span>').join('')+'</div><small class="calc">甜 '+p.s.toFixed(2)+'　酸 '+p.a.toFixed(2)+'　苦 '+p.b.toFixed(2)+'　醇厚 '+p.body.toFixed(2)+(p.abv?'　游戏酒感 '+p.abv.toFixed(2):'')+'</small>';
+ if(recent.found)out='<div class="secretSeal" role="status"><b>✦ '+(recent.first?'发现隐藏酒款':'复刻成功')+' · '+safe(recent.found.name)+'</b><small>'+(recent.first?'已记入后柜的神秘酒单':'后柜的酒签已收藏')+'</small></div>'+out;
+ out+='<p class="'+(r.hardFail?'warn':'muted')+'">'+safe((r.notes.length?r.notes.slice(0,3):['配方、手法和杯型都很合适。']).join(' '))+'</p>';
+ if(order&&r.total<92)out+='<small>客人补一句：'+ticket().trim+'</small>';
+ out+='<label for="saveName" class="sr">配方名称</label><input id="saveName" class="search" maxlength="23" placeholder="想留下这杯？给它起个名"><div class="chips"><button type="button" data-action="save">保存配方</button><button type="button" data-action="adjust">回去调一调</button>'+(order?'<button type="button" class="primary" data-action="next">下一位客人</button>':'')+'</div>'
+ }
+ body.innerHTML=out;
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.category)changeCategory(b.dataset.category);
+ if(b.dataset.studioBuy)buyStudio(b.dataset.studioBuy);
+ if(b.dataset.ingredient)selectIngredient(b.dataset.ingredient);
+ if(b.dataset.qty)choose(b.dataset.qty);
+ if(b.dataset.cup)getCup(b.dataset.cup);
+ if(b.dataset.garnish)garnish(b.dataset.garnish);
+ if(b.dataset.recipe!=null)loadRecipe(+b.dataset.recipe);
+ if(b.dataset.remove!=null){st.book.splice(+b.dataset.remove,1);persist();drawPanel()}
+ const op=b.dataset.action;if(!op)return;
+ if(['cups','garnish','help','book','decor','ideas','secret'].includes(op)){if(switching())open(op)}
+ else if(op==='judge')judge();
+ else if(op==='next')next();
+ else if(op==='save')saveRecipe();
+ else if(op==='adjust')close();
+ else if(op==='resetYes')reset(true);
+
+});
+$('labMode').addEventListener('click',()=>mode('lab'));$('orderMode').addEventListener('click',()=>mode('order'));
+$('search').addEventListener('input',()=>renderShelf(true));$('volume').addEventListener('input',e=>choose(e.target.value));
+$('slow').addEventListener('click',()=>{slow=true;renderControls()});$('fast').addEventListener('click',()=>{slow=false;renderControls()});
+$('measured').addEventListener('click',()=>startPour(quantity,false));$('temperature').addEventListener('click',temp);$('ice').addEventListener('click',ice);
+$('stir').addEventListener('click',()=>mix('stir'));$('shake').addEventListener('click',()=>mix('shake'));$('judge').addEventListener('click',judge);
+$('reset').addEventListener('click',reset);$('undo').addEventListener('click',undo);$('closeModal').addEventListener('click',close);$('modal').addEventListener('close',()=>{panel=''});
+const STUDIO_DECOR={
+ plant:{name:'窗边绿植',emoji:'🪴',cost:12,spot:'矮凳左边'},
+ lamp:{name:'琥珀桌灯',emoji:'💡',cost:18,spot:'窗边右侧'},
+ miniFridge:{name:'复古小冰箱',emoji:'🧊',cost:26,spot:'后柜左侧，只作摆设'},
+ flower:{name:'芍药花瓶',emoji:'🌸',cost:22,spot:'后柜右侧'},
+ shelf:{name:'杯具陈列',emoji:'🥂',cost:29,spot:'上方搁板'},
+ moon:{name:'月亮灯',emoji:'🌙',cost:37,spot:'后柜墙面'}
+};
+const STUDIO_VISITORS=[
+ {name:'小咪',icon:'🐱',shape:'petCat'},
+ {name:'门口的麻雀',icon:'🐦',shape:'petBird'},
+ {name:'隔壁的柯基',icon:'🐶',shape:'petDog'},
+ {name:'小白兔',icon:'🐰',shape:'petRabbit'},
+ {name:'夜班小猫',icon:'🐈',shape:'petCat'},
+ {name:'雨后麻雀',icon:'🐦',shape:'petBird'},
+ {name:'散步的柯基',icon:'🐶',shape:'petDog'},
+ {name:'粉耳小兔',icon:'🐰',shape:'petRabbit'}
+];
+// The grammar starts with a curated, compatible flavor family. Optional accents and garnish
+// are whitelisted for that family; text is generated from the stock labels, never fake items.
+const IDEA_FAMILIES=[
+ ['咖啡',['hojicha','espresso'],['oat','soy'],['vanilla','maple'],['cocoa','flower'],'柔一点的奶能把烘烤香留到最后。'],
+ ['咖啡',['espresso','coldbrew','decaf'],['oat','whole'],['caramel','maple'],['cocoa','cream'],'先保住第一口的苦香，甜味放到后面。'],
+ ['咖啡',['coldbrew','coffee'],['coconut'],['vanilla','cocoa'],['cocoa','flower'],'奶先下，咖啡沿杯壁慢倒，看看能不能留住两层。'],
+ ['咖啡',['coldbrew','espresso','decaf'],['water','soda'],['orange','maple'],['orange','lemon'],'想喝清爽一点，就别一开始把甜味调满。'],
+ ['咖啡',['coffee','decaf'],['whole','oat'],['vanilla','cocoa'],['cocoa','cream'],'让奶香包住咖啡，不要把它盖起来。'],
+ ['茶',['jasmine','osmath'],['peach','lychee','apple'],['water','cocos'],['flower','lemon'],'先想一想花香和果香，哪一个应该当主味。'],
+ ['茶',['earl','blacktea'],['oat','whole'],['vanilla','honey'],['cocoa','flower'],'奶只柔化茶香，不用让整杯像甜点。'],
+ ['茶',['oolong','blacktea'],['peach','orange'],['honey','water'],['orange','lemon'],'茶先试一口，酸味只用来收尾。'],
+ ['茶',['hibiscus'],['peach','grape','lychee'],['cocos','honey'],['flower','berry'],'茶底已经带酸，先不用加别的酸汁。'],
+ ['茶',['matcha'],['oat','coconut','soy'],['vanilla','simple'],['cream','flower'],'抹茶保留一点苦，就不用做得太甜。'],
+ ['茶',['hojicha','oolong'],['oat','soy'],['maple','vanilla'],['cocoa','flower'],'烘烤的香味温柔一点才像傍晚。'],
+ ['气泡',['berry','rasp','straw'],['soda','tonic'],['lime','lemon'],['berry','mint'],'想留住气泡，最后再补上，倒完就别摇。'],
+ ['气泡',['passion','pine','apple'],['soda','ginger'],['lime','cocos'],['mint','pine'],'酸味先少一点，尝过再补。'],
+ ['气泡',['jasmine','osmath','oolong'],['soda','tonic'],['apple','peach','grapefruit-juice'],['flower','lemon'],'让茶香做背景，气泡最后进杯。'],
+ ['气泡',['melon'],['cocos'],['soda','lemon'],['mint','flower'],'蜜瓜只放一点，闻起来比喝起来甜就正好。'],
+ ['气泡',['apple','orange'],['ginger','tonic'],['lime','honey'],['mint','lemon'],'汽水也有自己的甜味，不必马上加糖。'],
+ ['无酒精',['coconut'],['cocoa','caramel'],['cocos','water'],['cocoa','cream'],'浓的和清的别一起猛倒，试试沿杯壁。'],
+ ['无酒精',['passion','apple'],['cocos','water'],['peach','pine'],['pine','mint'],'椰子水可以把太锐的果酸收圆一点。'],
+ ['夜间',['brandy','whisky'],['earl','blacktea'],['maple','honey'],['orange','lemon'],'茶香先露一下，再让酒香收尾。'],
+ ['夜间',['tequila','rum'],['pine','orange'],['lime','ginger'],['pine','mint'],'想轻一点，可以用气泡托住果香，不靠糖堆味道。'],
+ ['夜间',['gin','vodka'],['tonic','soda'],['lime','orange','grapefruit-juice'],['lemon','mint'],'酒味不用抢第一口，最后能尝出来就好。'],
+ ['夜间',['darkrum','brandy'],['coldbrew','coffee'],['maple','caramel'],['cocoa','orange'],'咖啡和酒都很暖，挑一个当主角。'],
+ ['咖啡',['pour-over'],['water','soda'],['orange','grapefruit-juice'],['orange','lemon'],'手冲先做主角，柑橘是用来提香的。'],
+ ['咖啡',['moka'],['whole','oat','soy'],['brown-sugar','vanilla'],['cocoa','cream'],'摩卡壶咖啡比奶更浓些，甜味一小笔就够。'],
+ ['茶',['genmaicha'],['oat','soy'],['brown-sugar','honey'],['flower','cocoa'],'让玄米的烘烤香先出来，糖浆别抢味。'],
+ ['气泡',['sour-cherry','grapefruit-juice'],['soda','tonic'],['honey','cocos'],['berry','mint'],'这两种果汁都够酸了，先别急着加柠檬。'],
+ ['茶',['oolong','jasmine'],['peach','lychee'],['osmanthus-syrup'],['flower','lemon'],'桂花只提香，茶底还要喝得到。'],
+ ['夜间',['gin','vodka'],['soda','tonic'],['elderflower'],['lemon','flower'],'花香利口酒只来一点，留住气泡的清爽。'],
+ ['夜间',['darkrum','whisky'],['coldbrew','coffee'],['amaretto'],['orange','cocoa'],'杏仁香和烘烤香都容易抢戏，选一个更明显就好。'],
+ ['夜间',['rum','darkrum'],['cola'],['lime','lemon'],['lemon','mint'],'可乐放最后，不摇；青柠能让甜味更清楚。']
+];
+const ideaPrefs={petCat:['咖啡','茶','夜间'],petBird:['气泡','茶'],petDog:['无酒精','气泡','咖啡'],petRabbit:['茶','气泡','无酒精']};
+function makeIdea(v,r=Math.random,recent=st.petRecent,saved=st.inspiration){
+ const fit=IDEA_FAMILIES.filter(row=>ideaPrefs[v.shape].includes(row[0]));
+ const all=[];
+ for(const [group,base,partner,accents,decor,tip] of fit)for(const a of base)for(const b of partner)for(const c of ['',...accents])for(const end of ['',...decor]){
+  const ids=[a,b,...(c?[c]:[])];if(new Set(ids).size!==ids.length||!ids.every(k=>ING[k])||(end&&!GARNISH[end]))continue;
+  if(ids.some(k=>ING[k].abv)&&group!=='夜间')continue;
+  if(!ids.some(k=>ING[k].tags.includes('bubbles'))&&group==='气泡')continue;
+  const core=[a,b].sort().join('+'),combo=[...ids].sort().join('+')+'|'+end,key='idea:'+combo;
+  all.push({group,ids,end,tip,core,key});
+ }
+ const savedKeys=new Set(saved.map(x=>x.key)),recKeys=new Set(recent.map(x=>x.key)),recCore=new Set(recent.slice(0,12).map(x=>x.core));
+ const best=all.filter(x=>!savedKeys.has(x.key)&&!recKeys.has(x.key)&&!recCore.has(x.core));
+ const open=all.filter(x=>!savedKeys.has(x.key)&&!recKeys.has(x.key));
+ const newer=all.filter(x=>!recKeys.has(x.key));
+ const idea=pickR(r,best.length?best:open.length?open:newer.length?newer:all);
+ if(!idea)return null;
+ const [a,b,c]=idea.ids.map(k=>ING[k].n);
+ const stems=['你可以试试'+a+'搭'+b+'。','我老想把'+a+'和'+b+'倒进同一个杯子。','有时候'+a+'一碰到'+b+'，我就想多坐一会儿。','先拿'+a+'和'+b+'试一小杯吧。'];
+ const accent=c?(' 想再加一点变化，可以试试'+c+'。'):'';
+ const finish=idea.end?(' 杯口可以用'+GARNISH[idea.end].n+'做点缀。'):'';
+ return {...idea,message:pickR(r,stems)+accent+finish+' '+idea.tip};
+}
+const PET_TOPICS={
+ petCat:['我在这儿发呆的时候，影子会慢慢从左边走到右边。','刚才数到第三杯，我就开始想打个盹。','听见勺子叮一声，我就知道有人坐下啦。','夜里我最喜欢看杯口那圈光。'],
+ petBird:['我在窗沿上挑了一个最不挡人的位置。','外头有一点风，我飞了一圈还是回来啦。','雨水在玻璃上赛跑，我押最小的那一滴。','你听，冰块比我落地的声音还轻。'],
+ petDog:['我本来在门口等人，后来想，等人也可以坐着等。','今天走了好几条街，还是这张地毯最软。','我没催你哦，我只是尾巴有点忙。','我刚在隔壁闻到花香，又跑来闻这边。'],
+ petRabbit:['这张椅子有点高，正好把耳朵露出来。','刚才我把自己的倒影当成第二个客人了。','坐这儿能看见你的手，又不会抢到客人的位置。','我今天的任务做完了：找到一块最暖的光。']
+};
+const PET_SEATS={window:['窗边还有一小块亮光。','玻璃上的影子挪了一点点。','你今天也坐靠窗的位置吗？'],bar:['今天的杯子排得好整齐。','我刚听见有人把冰倒进杯子。','吧台这一小块空地借我坐会儿。'],back:['后柜比门口安静一点。','我绕到后柜来歇歇脚。','那排杯子里，哪个最喜欢晚上呢？']};
+function petWords(v,zone,r=Math.random){
+ const extras=[...PET_SEATS[zone],'你也喜欢 VIVI COFFEE 吗？','我经常在 VIVI COFFEE 发呆呢。','每次路过 VIVI COFFEE，我都想进来坐一小会儿。','今天的 VIVI COFFEE 好像比昨天更暖一点。'];
+ const first=pickR(r,PET_TOPICS[v.shape]),second=pickR(r,extras);
+ return '「'+(r()<.5?first+second:second+first)+'」';
+}
+let visitorPresent=null,visitorExit=0,visitorTimer=0,lastAnimal=-1,chatVisitor=null;
+const sceneryScroll=$('sceneryScroll');
+let sceneWidth=0, sceneRange=0, sceneInitialized=false, panMouse=null, sceneDraggedAt=0;
+const sceneLimits=()=>Math.max(0,sceneryScroll.scrollWidth-sceneryScroll.clientWidth);
+function updateSceneNav(){
+ const progress=sceneryScroll.scrollLeft/Math.max(1,sceneLimits());
+ const choice=progress<.25?0:progress>.75?2:1;
+ document.querySelectorAll('[data-scene-to]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.sceneTo===choice)));
+}
+function chooseScenery(index,smooth=true){
+ const dest=Math.round(sceneLimits()*clamp(index,0,2)/2);
+ sceneryScroll.scrollTo({left:dest,behavior:smooth?motion():'auto'});
+ if(!smooth)updateSceneNav();
+}
+function fitScenery(){
+ const width=sceneryScroll.clientWidth, range=sceneLimits();
+ if(width<=0)return;
+ if(!sceneInitialized){
+  sceneInitialized=true;sceneryScroll.scrollLeft=Math.round(range/2);
+ }else if(sceneWidth!==width||sceneRange!==range){
+  const old=clamp(sceneryScroll.scrollLeft/Math.max(1,sceneRange));
+  sceneryScroll.scrollLeft=Math.round(range*old);
+ }
+ sceneWidth=width;sceneRange=range;updateSceneNav();
+}
+sceneryScroll.addEventListener('scroll',updateSceneNav,{passive:true});
+window.addEventListener('resize',fitScenery);requestAnimationFrame(fitScenery);
+if(typeof ResizeObserver==='function')new ResizeObserver(fitScenery).observe(sceneryScroll);
+document.querySelectorAll('[data-scene-to]').forEach(b=>b.addEventListener('click',()=>chooseScenery(+b.dataset.sceneTo)));
+sceneryScroll.addEventListener('keydown',e=>{
+ if(e.target!==sceneryScroll||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ e.preventDefault();
+ if(e.key==='Home'||e.key==='End'){chooseScenery(e.key==='Home'?0:2);return}
+ const step=Math.round(sceneryScroll.clientWidth*.65);
+ sceneryScroll.scrollBy({left:e.key==='ArrowLeft'?-step:step,behavior:motion()});
+});
+// Touch relies on native scrolling. A mouse can also grab the illustrated scene.
+sceneryScroll.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'||e.button!==0||e.target.closest('button'))return;
+ panMouse={id:e.pointerId,x:e.clientX,left:sceneryScroll.scrollLeft,moving:false};
+});
+sceneryScroll.addEventListener('pointermove',e=>{
+ const a=panMouse;if(!a||a.id!==e.pointerId)return;
+ const delta=e.clientX-a.x;if(!a.moving&&Math.abs(delta)<5)return;
+ if(!a.moving){a.moving=true;try{sceneryScroll.setPointerCapture?.(e.pointerId)}catch{}sceneryScroll.classList.add('sceneDragging')}
+ sceneryScroll.scrollLeft=a.left-delta;
+});
+function endMousePan(e){
+ const a=panMouse;if(!a||a.id!==e.pointerId)return;
+ panMouse=null;if(a.moving)sceneDraggedAt=performance.now();sceneryScroll.classList.remove('sceneDragging');
+}
+sceneryScroll.addEventListener('pointerup',endMousePan);
+sceneryScroll.addEventListener('pointercancel',endMousePan);
+sceneryScroll.addEventListener('lostpointercapture',endMousePan);
+function placeVisitor(){
+ if(!visitorPresent)return;
+ const w=sceneryScroll.clientWidth;
+ const x=clamp(visitorPresent.x,26,sceneryScroll.scrollWidth-26);
+ $('studioPet').style.left=x+'px';
+}
+function renderStudio(){
+ for(const x of document.querySelectorAll('[data-studio-decor]'))x.classList.toggle('hide',!st.studioDecor[x.dataset.studioDecor]);
+ const p=$('studioPet'),active=!!visitorPresent;p.hidden=!active;
+ if(active){for(const id of ['petCat','petBird','petDog','petRabbit'])show(id,id===visitorPresent.data.shape);placeVisitor()}
+}
+function recordIdea(label,message,key,group='客人'){
+ if(!st.inspiration.some(x=>x.key===key)){st.inspiration.unshift({key,label,message,group});persist()}
+}
+function hideTalk(){chatVisitor=null;$('petTalk').hidden=true}
+function scheduleVisitor(first=false){
+ clearTimeout(visitorTimer);
+ const delay=first?1700+Math.random()*1750:12500+Math.random()*21500;
+ visitorTimer=setTimeout(visitNow,delay);
+}
+function leaveSoon(){
+ clearTimeout(visitorExit);
+ visitorExit=setTimeout(()=>{
+  if(chatVisitor){leaveSoon();return}
+  visitorPresent=null;renderStudio();scheduleVisitor(false);
+ },23000+Math.random()*9000);
+}
+function visitNow(){
+ if(document.hidden||$('modal').open){scheduleVisitor(false);return}
+ clearTimeout(visitorTimer);clearTimeout(visitorExit);
+ let index=Math.floor(Math.random()*STUDIO_VISITORS.length);
+ if(index===lastAnimal)index=(index+1+Math.floor(Math.random()*(STUDIO_VISITORS.length-1)))%STUDIO_VISITORS.length;
+ lastAnimal=index;const data=STUDIO_VISITORS[index], side=Math.random()<.55?.24:.71;
+ const x=sceneryScroll.scrollLeft+sceneryScroll.clientWidth*side,at=x/Math.max(1,sceneryScroll.scrollWidth);
+ const zone=at<.29?'window':at>.72?'back':'bar';
+ visitorPresent={index,data,x,zone,line:petWords(data,zone),idea:Math.random()<.83?makeIdea(data):null};
+ renderStudio();const p=$('petDrawing');p.classList.remove('pawBounce');void p.getBoundingClientRect();p.classList.add('pawBounce');leaveSoon();
+}
+function petVisitor(){
+ if(working||!visitorPresent||(sceneDraggedAt&&performance.now()-sceneDraggedAt<300))return;
+ foldDrawers();chatVisitor=visitorPresent;
+ const idea=chatVisitor.idea;
+ $('petLine').textContent=chatVisitor.line+(chatVisitor.heard&&idea?' '+idea.message:'');
+ $('petTalk').hidden=false;$('keepThought').hidden=!idea;
+ $('keepThought').textContent=chatVisitor.heard?'记进灵感册':'听个灵感';
+}
+$('studioPet').addEventListener('click',e=>{e.stopPropagation();petVisitor()});
+$('petDone').addEventListener('click',hideTalk);
+$('keepThought').addEventListener('click',()=>{
+ if(!chatVisitor)return;
+ const v=chatVisitor,i=v.idea;if(!i)return;
+ if(!v.heard){
+  v.heard=true;st.petRecent=[{key:i.key,core:i.core},...st.petRecent.filter(x=>x.key!==i.key)].slice(0,70);persist();
+  $('petLine').textContent=i.message;$('petLine').scrollTop=0;$('keepThought').textContent='记进灵感册';return;
+ }
+ recordIdea(v.data.name,i.message,i.key,i.group);hideTalk();open('ideas');
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!visitorPresent)scheduleVisitor(true)});
+scheduleVisitor(true);
+function guestHint(){
+ if(!switching())return;
+ if(st.mode==='order'){const t=ticket();recordIdea(t.who,t.trim,'guest-'+t.id);open('guest');return}
+ say('点窗边的小动物能找风味灵感；接单时，点顾客可以再问一句。');
+}
+function buyStudio(id){
+ if(!Object.hasOwn(STUDIO_DECOR,id)||!switching())return;
+ const d=STUDIO_DECOR[id];if(st.studioDecor[id]||st.balance<d.cost)return;
+ st.balance-=d.cost;st.studioDecor[id]=true;commit();drawPanel();say('已把'+d.name+'摆到'+d.spot+'。');
+}
+function studioContents(p){
+ if(p==='decor')return '<small>用接单赚的游戏零钱装修，买下就摆出来。装饰不加分。</small><div class="decorList">'+Object.entries(STUDIO_DECOR).map(([id,d])=>'<div class="decorItem"><span class="symbol">'+d.emoji+'</span><div><b>'+d.name+'</b><small>'+d.spot+'</small></div><button type="button" data-studio-buy="'+id+'" '+(st.studioDecor[id]||st.balance<d.cost?'disabled':'')+'>'+(st.studioDecor[id]?'已摆放':'¥'+d.cost+' 买下')+'</button></div>').join('')+'</div><small>可用零钱 ¥'+st.balance+'</small>';
+ if(p==='ideas'){
+  if(!st.inspiration.length)return '<p>还没有灵感。点点路过的小动物，或跟客人再聊一句。</p>';
+  const groups=['咖啡','茶','气泡','无酒精','夜间','客人','以前收集'];
+  return '<small>只记风味方向，不写固定比例。点分类翻看，旧条目会继续留着。</small>'+groups.map(name=>{
+   const rows=st.inspiration.filter(x=>(x.group||(x.key.startsWith('guest-')?'客人':'以前收集'))===name);
+   return rows.length?'<details class="ideaGroup" '+(rows.includes(st.inspiration[0])?'open':'')+'><summary>'+name+' · '+rows.length+'</summary>'+rows.map(x=>'<div class="inspireRow"><b>'+safe(x.label)+'</b><div>'+safe(x.message)+'</div></div>').join('')+'</details>':'';
+  }).join('');
+ }
+ return '';
+}
+function hideSearch(open){const shelf=$('shelf');$('search').hidden=!open;shelf.classList.toggle('searchOpen',open);$('searchToggle').setAttribute('aria-expanded',String(open));if(open){$('search').focus({preventScroll:true})}else{$('search').value='';renderShelf(true)}}
+$('searchToggle').addEventListener('click',()=>hideSearch($('search').hidden));
+$('portrait').addEventListener('click',guestHint);
+
+
+render();
+
+})();
+</script></body></html>
